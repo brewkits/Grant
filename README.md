@@ -71,7 +71,7 @@ A [BOM](#versioning-with-the-bom) keeps every module's version in sync without r
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // 3.0.0 is in development, not yet on Maven Central. On 2.x, drop the
+            // 3.0.0 is on Maven Central. On 2.x, drop the
             // grant-location / grant-gallery / grant-camera lines (those were in grant-core).
             implementation(platform("dev.brewkits:grant-bom:3.0.0")) // pins every dev.brewkits:grant-* line below
             implementation("dev.brewkits:grant-core")
