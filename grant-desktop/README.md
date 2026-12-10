@@ -1,6 +1,6 @@
 # Grant Desktop preview
 
-**Development version: 3.0.0 (formerly planned as 2.7.0-alpha01). Not yet uploaded to Maven Central.**
+**Preview, published to Maven Central in 3.0.0 (formerly planned as 2.7.0-alpha01).**
 The 2.6.0 release does not publish `grant-desktop`. This preview adds macOS permission
 handlers, Windows x64 privacy checks/settings, and publication,
 BOM constraint, native packaging guard, generated JVM javadoc and JVM dependency SBOM.
