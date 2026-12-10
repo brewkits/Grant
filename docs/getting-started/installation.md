@@ -7,8 +7,8 @@ targeting **Android**, **iOS**, and (via `grant-core` alone) the **browser**.
 
 `grant-core` has a published JVM variant, but native Desktop handlers are not included.
 `grant-desktop:2.6.0` is an experimental macOS Apple Silicon bridge available only from source;
-it is not on Maven Central or in that version's BOM. The upcoming
-[3.0.0 preview](../../grant-desktop/README.md) adds publication/BOM wiring, pending release. For mixed mobile/Desktop/Web projects, see
+it is not on Maven Central or in that version's BOM. From 3.0.0 the
+[Desktop preview](../../grant-desktop/README.md) is published to Maven Central and included in the BOM. For mixed mobile/Desktop/Web projects, see
 [the support matrix and mobileMain setup](../DEPENDENCY_MANAGEMENT.md#desktop-and-web-projects)
 before adding Android/iOS-only modules to `commonMain`.
 
@@ -104,7 +104,7 @@ kotlin {
 >
 > **Desktop (JVM) target?** `grant-core` publishes a minimal `jvm()` actual that reports every
 > permission as unsupported — it exists only so the optional `grant-desktop` module (a
-> macOS-only Compose Desktop camera/microphone bridge, not yet on Maven Central) has something
+> macOS-only Compose Desktop camera/microphone bridge, on Maven Central as a preview from 3.0.0) has something
 > to extend. There is no supported cross-platform desktop permission flow here yet; see
 > `ROADMAP.md` for what's planned.
 
