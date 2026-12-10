@@ -71,8 +71,8 @@ A [BOM](#versioning-with-the-bom) keeps every module's version in sync without r
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // 3.0.0 is in development, not yet on Maven Central. On 2.x, drop the
-            // grant-location / grant-gallery / grant-camera lines (those were in grant-core).
+            // 3.0.0 is on Maven Central. On 2.x, drop the grant-location / grant-gallery /
+            // grant-camera lines (those were in grant-core).
             implementation(platform("dev.brewkits:grant-bom:3.0.0")) // pins every dev.brewkits:grant-* line below
             implementation("dev.brewkits:grant-core")
 
@@ -135,9 +135,9 @@ GrantLocationAlways.shared.initialize()  // if you added grant-location-always
 
 ### Desktop and Web projects
 
-`grant-desktop:2.6.0` is not published to Maven Central and is excluded from that version's BOM.
-**3.0.0** (which absorbs the planned 2.7.0) adds Desktop publication and BOM wiring as a preview.
-It has not been uploaded to Central. See the [Desktop preview guide](grant-desktop/README.md).
+`grant-desktop` is published to Maven Central from **3.0.0** (which absorbs the planned 2.7.0) and is
+included in the 3.0.0 BOM, as a preview. `grant-desktop:2.6.0` was never published. See the
+[Desktop preview guide](grant-desktop/README.md).
 Native permission requests support camera and microphone on **macOS Apple Silicon**.
 The preview also adds **Windows x64 privacy status checks and Settings navigation**; these
 are separate from native permission requests. [Linux roadmap](docs/LINUX_ROADMAP.md).
@@ -154,7 +154,7 @@ for a complete source-set example and the experimental macOS development path.
 ### Versioning with the BOM
 
 `grant-bom` is a Maven BOM (a Gradle `java-platform`, not a code module) that pins every other
-published `dev.brewkits:grant-*` artifact to the same version (`grant-desktop` is excluded in 2.6.0; included in the upcoming preview). Add it once with `platform(...)` and every
+published `dev.brewkits:grant-*` artifact to the same version (`grant-desktop` is included from 3.0.0; it was excluded in 2.6.0). Add it once with `platform(...)` and every
 other Grant dependency in the same source set can drop its version string — one line to bump
 instead of nine, and no risk of accidentally mixing `grant-core:2.4.0` with `grant-tracking:2.3.0`
 in the same build (`AppGrant`'s enum ordinals are inlined at compile time, so a version mismatch
