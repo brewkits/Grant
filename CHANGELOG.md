@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
 ## [3.0.0] - 2026-11-15
 
 3.0.0 absorbs the Desktop preview that was planned as 2.7.0-alpha01 (its entries follow the
@@ -58,7 +60,10 @@ breaking change below). See the [Migration Guide](docs/MIGRATION_GUIDE.md#upgrad
 - Interactive consent/privacy-toggle and distribution validation remain separate release gates.
 - Intel macOS, Windows ARM64 JVM and Linux native permission handlers are not included.
 
-## [Unreleased]
+## [2.7.0-alpha01] - 2026-11-08 (pre-release)
+
+Everything in this section also ships in 3.0.0. It was listed as "Unreleased" until now,
+although the 2.7.0-alpha01 pre-release and 3.0.0 both carry it.
 
 ### ✨ Added
 
