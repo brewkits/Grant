@@ -138,6 +138,9 @@ public actual class PlatformGrantDelegate(
         /** One-shot guard for the neverForLocation advisory; see warnIfBluetoothScanLacksNeverForLocation. */
         private val neverForLocationWarned = java.util.concurrent.atomic.AtomicBoolean(false)
 
+        /** One-shot guard for the location-button advisory; see warnIfFineLocationIsButtonOnly. */
+        private val locationButtonWarned = java.util.concurrent.atomic.AtomicBoolean(false)
+
         /** One-shot guard for the multi-process advisory; see warnIfNotMainProcess. */
         private val multiProcessWarned = java.util.concurrent.atomic.AtomicBoolean(false)
 
@@ -425,6 +428,7 @@ public actual class PlatformGrantDelegate(
         }
 
         warnIfBluetoothScanLacksNeverForLocation(androidPermissions)
+        warnIfFineLocationIsButtonOnly(androidPermissions)
 
         if (grant is AppGrant) store.setRequested(grant)
         else if (grant is RawPermission) store.markRawPermissionRequested(grant.identifier)
@@ -782,6 +786,30 @@ public actual class PlatformGrantDelegate(
                     "devices, AppGrant.BLUETOOTH_CONNECT avoids requesting BLUETOOTH_SCAN entirely.",
             )
         }
+    }
+
+    /**
+     * Warns once when the app requests `ACCESS_FINE_LOCATION` on Android 17+ but declared it
+     * with `android:usesPermissionFlags="onlyForLocationButton"`.
+     *
+     * With that flag the runtime dialog can only give approximate location, so
+     * `request(LOCATION)` ends at `PARTIAL_GRANTED` at best, and precise location comes only
+     * from the system location button. A warning rather than a status change: what the
+     * platform does with the FINE half of the request is not something Grant should guess
+     * at, and the flag is the app's own, deliberate declaration.
+     */
+    private fun warnIfFineLocationIsButtonOnly(androidPermissions: List<String>) {
+        if (Build.VERSION.SDK_INT < 37) return
+        if (Manifest.permission.ACCESS_FINE_LOCATION !in androidPermissions) return
+        if (dev.brewkits.grant.util.ManifestValidator.isFineLocationOnlyForLocationButton(context) != true) return
+        if (!locationButtonWarned.compareAndSet(false, true)) return
+        GrantLogger.w(
+            TAG,
+            "ACCESS_FINE_LOCATION is declared with android:usesPermissionFlags=\"onlyForLocationButton\". " +
+                "The permission dialog can then grant approximate location only, so request(LOCATION) " +
+                "reports PARTIAL_GRANTED at best. For precise location, show the system location " +
+                "button (androidx.core:core-locationbutton); its grant lasts for the session.",
+        )
     }
 
     /** Grants whose state is changed on a Settings screen rather than a runtime dialog. */

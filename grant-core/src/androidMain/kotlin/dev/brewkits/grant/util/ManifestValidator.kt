@@ -92,6 +92,69 @@ public object ManifestValidator {
     private const val BLUETOOTH_SCAN_PERMISSION = "android.permission.BLUETOOTH_SCAN"
 
     /**
+     * Whether `ACCESS_FINE_LOCATION` is declared with
+     * `android:usesPermissionFlags="onlyForLocationButton"` (Android 17, API 37).
+     *
+     * With that flag the app cannot get precise location from `requestPermissions()`; it can
+     * only get it temporarily, one session at a time, through the system location button
+     * (`androidx.core:core-locationbutton`). Google Play asks apps that target Android 17 and
+     * only need precise location for one-off actions to declare it.
+     *
+     * Same contract as [isBluetoothScanNeverForLocation]: `null` means "cannot establish"
+     * (not declared, arrays absent, lookup failed, or a test environment), never `false`.
+     */
+    internal fun isFineLocationOnlyForLocationButton(context: Context): Boolean? {
+        if (context.packageName == "dev.brewkits.grant.test" ||
+            context.javaClass.name.contains("Shadow") ||
+            System.getProperty("robolectric.enabled") == "true"
+        ) {
+            return null
+        }
+
+        return try {
+            val packageInfo = context.packageManager.getPackageInfo(
+                context.packageName,
+                PackageManager.GET_PERMISSIONS,
+            )
+            hasRequestedPermissionFlag(
+                packageInfo.requestedPermissions,
+                packageInfo.requestedPermissionsFlags,
+                FINE_LOCATION_PERMISSION,
+                REQUESTED_PERMISSION_ONLY_FOR_LOCATION_BUTTON,
+            )
+        } catch (e: Exception) {
+            null
+        }
+    }
+
+    /**
+     * Pure lookup behind the manifest-flag checks, split out so it can be tested without a
+     * package manager (Robolectric does not model `requestedPermissionsFlags`).
+     *
+     * Returns `null` when the permission is not declared or the arrays are missing or
+     * mismatched, `true`/`false` when the flag's presence can be read.
+     */
+    internal fun hasRequestedPermissionFlag(
+        names: Array<String>?,
+        flags: IntArray?,
+        permission: String,
+        flag: Int,
+    ): Boolean? {
+        if (names == null || flags == null) return null
+        val index = names.indexOf(permission)
+        if (index < 0 || index >= flags.size) return null
+        return (flags[index] and flag) != 0
+    }
+
+    private const val FINE_LOCATION_PERMISSION = "android.permission.ACCESS_FINE_LOCATION"
+
+    /**
+     * `PackageInfo.REQUESTED_PERMISSION_ONLY_FOR_LOCATION_BUTTON` (API 37), as a literal because
+     * the constant postdates this project's compileSdk (36). Its value is `0x20000` (131072).
+     */
+    internal const val REQUESTED_PERMISSION_ONLY_FOR_LOCATION_BUTTON = 0x20000
+
+    /**
      * `PackageInfo.REQUESTED_PERMISSION_NEVER_FOR_LOCATION`, as a literal because the constant
      * postdates this project's compileSdk. Verified against the API 35, 36 and 37 platform
      * jars, where it is `0x10000`.
