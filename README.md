@@ -76,7 +76,7 @@ kotlin {
         commonMain.dependencies {
             // 3.0.x is on Maven Central. On 2.x, drop the grant-location / grant-gallery /
             // grant-camera lines (those were in grant-core).
-            implementation(platform("dev.brewkits:grant-bom:3.0.1")) // pins every dev.brewkits:grant-* line below
+            implementation(platform("dev.brewkits:grant-bom:3.0.2")) // pins every dev.brewkits:grant-* line below
             implementation("dev.brewkits:grant-core")
 
             // Optional
@@ -104,7 +104,7 @@ kotlin {
 ```
 
 No BOM? Every artifact above also resolves with an explicit version, e.g.
-`implementation("dev.brewkits:grant-core:3.0.1")`.
+`implementation("dev.brewkits:grant-core:3.0.2")`.
 
 **Android** needs no setup: Grant ships a self-contained transparent Activity, so `request()` opens the system dialog from anywhere. Prefer your own `ActivityResultLauncher`? Register it once with `grantManager.setLauncher(...)` and Grant uses it instead.
 
