@@ -127,6 +127,23 @@ class GrantDemoViewModel(
         savedStateDelegate = savedStateDelegate
     )
 
+    // Special app access on Android: no runtime dialog, the toggle lives on its own Settings
+    // screen. Requesting opens that screen, and so does the settings guide (openSettings(grant)).
+    // Both report GRANTED without asking on iOS and on Android versions that don't gate them.
+    val exactAlarmGrant = GrantHandler(
+        grantManager = grantManager,
+        grant = AppGrant.SCHEDULE_EXACT_ALARM,
+        scope = scope,
+        savedStateDelegate = savedStateDelegate
+    )
+
+    val fullScreenIntentGrant = GrantHandler(
+        grantManager = grantManager,
+        grant = AppGrant.USE_FULL_SCREEN_INTENT,
+        scope = scope,
+        savedStateDelegate = savedStateDelegate
+    )
+
     val locationAlwaysGrant = GrantHandler(
         grantManager = grantManager,
         grant = AppGrant.LOCATION_ALWAYS,
