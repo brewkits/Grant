@@ -126,10 +126,8 @@ public interface GrantManager {
      * no-argument call can only open one of them. Handlers call this overload with the grant they
      * are guiding the user through.
      *
-     * On Android, exact alarms, full-screen intents and notifications open their own Settings
-     * screens, because their toggles are not on the app-details page; every other grant opens
-     * app details. iOS and web have a single per-app settings page, so they delegate to
-     * [openSettings]. The default implementation also delegates, so existing implementations of
+     * Android, iOS and web have a single per-app settings page, so the default (and their
+     * implementations) simply delegate to [openSettings]. Existing implementations of
      * [GrantManager] need no change.
      */
     public fun openSettings(grant: GrantPermission) {
