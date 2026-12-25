@@ -93,8 +93,8 @@ publishing {
 
             pom {
                 name.set("KMP Grant Location Always")
-                description.set("Location Always permission handler for KMP Grant")
-                url.set("https://github.com/brewkits/grant")
+                description.set("Background (always) location permission handler for KMP Grant (isolates background CoreLocation on iOS).")
+                url.set("https://github.com/brewkits/Grant")
 
                 licenses {
                     license {
@@ -106,8 +106,8 @@ publishing {
                 developers {
                     developer {
                         id.set("brewkits")
-                        name.set("Brewkits")
-                        email.set("vietnguyentuan@gmail.com")
+                        name.set("BrewKits")
+                        email.set("datacenter111@gmail.com")
                     }
                 }
 

@@ -130,8 +130,8 @@ publishing {
 
             pom {
                 name.set("KMP Grant Compose")
-                description.set("Jetpack Compose / Compose Multiplatform UI components for Grant library")
-                url.set("https://github.com/brewkits/grant")
+                description.set("Compose Multiplatform Material 3 rationale and settings-guide dialogs for KMP Grant (Android & iOS).")
+                url.set("https://github.com/brewkits/Grant")
 
                 licenses {
                     license {
@@ -143,8 +143,8 @@ publishing {
                 developers {
                     developer {
                         id.set("brewkits")
-                        name.set("Brewkits")
-                        email.set("vietnguyentuan@gmail.com")
+                        name.set("BrewKits")
+                        email.set("datacenter111@gmail.com")
                     }
                 }
 

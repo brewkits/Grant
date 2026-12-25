@@ -93,8 +93,8 @@ publishing {
 
             pom {
                 name.set("KMP Grant Bluetooth")
-                description.set("Bluetooth permission handler for KMP Grant")
-                url.set("https://github.com/brewkits/grant")
+                description.set("Bluetooth permission handler for KMP Grant (isolates CoreBluetooth on iOS).")
+                url.set("https://github.com/brewkits/Grant")
 
                 licenses {
                     license {
@@ -106,8 +106,8 @@ publishing {
                 developers {
                     developer {
                         id.set("brewkits")
-                        name.set("Brewkits")
-                        email.set("vietnguyentuan@gmail.com")
+                        name.set("BrewKits")
+                        email.set("datacenter111@gmail.com")
                     }
                 }
 

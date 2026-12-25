@@ -93,8 +93,8 @@ publishing {
 
             pom {
                 name.set("KMP Grant Motion")
-                description.set("Motion permission handler for KMP Grant")
-                url.set("https://github.com/brewkits/grant")
+                description.set("Motion and fitness activity permission handler for KMP Grant (isolates CoreMotion on iOS).")
+                url.set("https://github.com/brewkits/Grant")
 
                 licenses {
                     license {
@@ -106,8 +106,8 @@ publishing {
                 developers {
                     developer {
                         id.set("brewkits")
-                        name.set("Brewkits")
-                        email.set("vietnguyentuan@gmail.com")
+                        name.set("BrewKits")
+                        email.set("datacenter111@gmail.com")
                     }
                 }
 

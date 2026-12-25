@@ -217,8 +217,8 @@ publishing {
 
             pom {
                 name.set("KMP Grant")
-                description.set("A clean, wrapper-based grant management library for Kotlin Multiplatform")
-                url.set("https://github.com/brewkits/grant")
+                description.set("Type-safe, ViewModel-first permission management for Kotlin Multiplatform (Android, iOS & Browser/Wasm) with process-death recovery and iOS Info.plist crash guard.")
+                url.set("https://github.com/brewkits/Grant")
 
                 licenses {
                     license {
@@ -230,8 +230,8 @@ publishing {
                 developers {
                     developer {
                         id.set("brewkits")
-                        name.set("Brewkits")
-                        email.set("vietnguyentuan@gmail.com")
+                        name.set("BrewKits")
+                        email.set("datacenter111@gmail.com")
                     }
                 }
 
