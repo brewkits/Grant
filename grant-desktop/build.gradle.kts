@@ -199,7 +199,7 @@ publishing {
             pom {
                 name.set("KMP Grant Desktop")
                 description.set("macOS (Compose Desktop / JVM) permission handlers for KMP Grant")
-                url.set("https://github.com/brewkits/grant")
+                url.set("https://github.com/brewkits/Grant")
 
                 licenses {
                     license {
@@ -211,8 +211,8 @@ publishing {
                 developers {
                     developer {
                         id.set("brewkits")
-                        name.set("Brewkits")
-                        email.set("vietnguyentuan@gmail.com")
+                        name.set("BrewKits")
+                        email.set("datacenter111@gmail.com")
                     }
                 }
 

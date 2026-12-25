@@ -121,7 +121,7 @@ publishing {
             pom {
                 name.set("KMP Grant Gallery")
                 description.set("Photo library permission handler for KMP Grant (isolates Photos on iOS)")
-                url.set("https://github.com/brewkits/grant")
+                url.set("https://github.com/brewkits/Grant")
 
                 licenses {
                     license {
@@ -133,8 +133,8 @@ publishing {
                 developers {
                     developer {
                         id.set("brewkits")
-                        name.set("Brewkits")
-                        email.set("vietnguyentuan@gmail.com")
+                        name.set("BrewKits")
+                        email.set("datacenter111@gmail.com")
                     }
                 }
 
