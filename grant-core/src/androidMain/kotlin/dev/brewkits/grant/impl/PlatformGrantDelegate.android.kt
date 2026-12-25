@@ -874,50 +874,8 @@ public actual class PlatformGrantDelegate(
         }
     }
 
-    /**
-     * Opens the Settings screen that actually holds [grant]'s toggle, falling back to the
-     * app-details page.
-     *
-     * Most runtime permissions live on the app-details page, so that stays the default. Three
-     * grants live elsewhere, and sending the user to app details for them is a dead end:
-     * - [AppGrant.SCHEDULE_EXACT_ALARM] (API 31+): the "Alarms & reminders" special-access screen.
-     * - [AppGrant.USE_FULL_SCREEN_INTENT] (API 34+): the "Full screen notifications" screen.
-     * - [AppGrant.NOTIFICATION]: the app's notification settings, where the switch is on every
-     *   supported API level (app details only links to it).
-     *
-     * Some builds and work profiles do not expose those screens; when starting one fails, the
-     * app-details page opens instead, so a settings-guide flow never ends with nothing on screen.
-     */
-    public actual fun openSettings(grant: GrantPermission) {
-        val intent = grantSettingsIntent(grant) ?: return openSettings()
-        try {
-            context.startActivity(intent)
-        } catch (e: Exception) {
-            GrantLogger.w(TAG, "Could not open the settings screen for ${grant.identifier}; opening app details instead")
-            openSettings()
-        }
-    }
-
-    /** The grant-specific Settings intent, or null when the app-details page is the right one. */
-    private fun grantSettingsIntent(grant: GrantPermission): android.content.Intent? {
-        if (grant !is AppGrant) return null
-        val packageUri = android.net.Uri.fromParts("package", context.packageName, null)
-        val intent = when (grant) {
-            AppGrant.SCHEDULE_EXACT_ALARM ->
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    android.content.Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, packageUri)
-                } else null
-            AppGrant.USE_FULL_SCREEN_INTENT ->
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                    android.content.Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, packageUri)
-                } else null
-            AppGrant.NOTIFICATION ->
-                android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, context.packageName)
-            else -> null
-        }
-        return intent?.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-    }
+    /** One per-app settings page here; there is nothing grant-specific to open. */
+    public actual fun openSettings(grant: GrantPermission) { openSettings() }
 
     public actual fun openSettings() {
         try {
