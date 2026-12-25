@@ -25,9 +25,9 @@ re-checked against `main` at 3.0.0 on 2026-12-25. Planning notes, not commitment
 **Release hardening**
 - [ ] **(owner)** Authenticode-sign `GrantWindowsBridge.dll` (SmartScreen/AV may warn on an unsigned DLL).
 - [ ] **(owner)** Sign and notarize the macOS `libGrantDesktopBridge.dylib` for distribution.
-- [ ] `release.yml` sets `prerelease: false` on every `v*` tag. Derive it from the tag (`-alpha`/`-beta`/`-rc`
+- [x] `release.yml` sets `prerelease: false` on every `v*` tag. Derive it from the tag (`-alpha`/`-beta`/`-rc`
   ⇒ pre-release) so an alpha is never published as a full release.
-- [ ] `create-grant-maven-bundle-auto.sh` hides `gpg` errors and prints "No GPG key found". A stale
+- [x] `create-grant-maven-bundle-auto.sh` hides `gpg` errors and prints "No GPG key found". A stale
   `~/.gnupg/public-keys.d/pubring.db.lock` caused exactly that once; the pre-flight should print the real error.
 
 **Dependencies**
