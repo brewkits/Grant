@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "dev.brewkits"
-version = "3.0.0"
+version = "3.0.1"
 
 kotlin {
     androidTarget {
@@ -124,7 +124,7 @@ repositories {
 publications.configureEach {
     (this as? MavenPublication)?.let {
         groupId = "dev.brewkits"
-        version = "3.0.0"
+        version = "3.0.1"
 
         pom {
             name.set("KMP Grant Koin")
