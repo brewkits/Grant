@@ -55,10 +55,7 @@ jobs:
         with:
           generate_release_notes: true
           draft: false
-          # A SemVer pre-release tag (v2.7.0-alpha01, v3.1.0-rc1) carries a hyphen. Hard-coding
-          # `false` here would flip a pre-release that was created by hand into a full release,
-          # because this action updates the flags of an existing release for the same tag.
-          prerelease: ${{ contains(github.ref_name, '-') }}
+          prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
