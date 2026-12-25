@@ -1,19 +1,21 @@
 <div align="center">
 
-<img src="assets/logo.svg" height="120" alt="Grant logo" />
+<img src="assets/logo.svg" height="108" alt="Grant logo" />
 
 # Grant
 
-**Type-safe permission management for Kotlin Multiplatform — Android, iOS & Browser**
+**Type-safe, ViewModel-first permission management for Kotlin Multiplatform — Android, iOS & Web (JS / Wasm)**
 
-[![Maven Central](https://img.shields.io/maven-central/v/dev.brewkits/grant-core?style=flat-square&color=7F52FF&label=maven%20central)](https://central.sonatype.com/artifact/dev.brewkits/grant-core)
+*Zero Activity/Fragment bindings · Process-death recovery · iOS `Info.plist` crash guard · Opt-in iOS framework isolation*
+
+[![Maven Central](https://img.shields.io/maven-central/v/dev.brewkits/grant-core?style=flat-square&color=4F46E5&label=Maven%20Central)](https://central.sonatype.com/artifact/dev.brewkits/grant-core)
 [![CI](https://img.shields.io/github/actions/workflow/status/brewkits/Grant/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/brewkits/Grant/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/brewkits/Grant/codeql.yml?branch=main&style=flat-square&label=CodeQL)](https://github.com/brewkits/Grant/security/code-scanning)
-[![Kotlin](https://img.shields.io/badge/kotlin-2.4.10-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![Platforms](https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20js%20%7C%20wasm-555?style=flat-square)](https://kotlinlang.org/docs/multiplatform.html)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](LICENSE)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.x-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Platforms](https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20JS%20%7C%20Wasm-1F2937?style=flat-square)](https://kotlinlang.org/docs/multiplatform.html)
+[![License](https://img.shields.io/badge/License-Apache%202.0-2563EB?style=flat-square)](LICENSE)
 
-[Documentation](docs/README.md) · [API reference](https://brewkits.dev/Grant/) · [Quick start](docs/getting-started/quick-start.md) · [Why Grant?](#why-grant) · [Demo app](docs/demo/DEMO_GUIDE.md)
+[Installation](#installation) &nbsp;·&nbsp; [Usage](#usage) &nbsp;·&nbsp; [Why Grant?](#why-grant) &nbsp;·&nbsp; [API Reference](https://brewkits.dev/Grant/) &nbsp;·&nbsp; [Documentation](docs/README.md) &nbsp;·&nbsp; [Demo App](docs/demo/DEMO_GUIDE.md)
 
 </div>
 
@@ -336,6 +338,7 @@ Most KMP permission libraries are thin wrappers around the native APIs. Grant is
 | Process-death recovery | built-in | ❌ | manual |
 | Service checks (GPS/BT/Health) | ✅ | ❌ | ❌ |
 | Android 14 partial access | ✅ | partial | ✅ |
+| Browser (`js` / `wasmJs`) | ✅ | ❌ | ❌ |
 | Custom permissions | ✅ | limited | limited |
 
 ## Engineering rigor
@@ -439,7 +442,7 @@ ceremony, not speed.
 | [Quick start](docs/getting-started/quick-start.md) | Request your first permission in five minutes |
 | [Architecture](docs/grant-core/ARCHITECTURE.md) | Concurrency, state machines, and the mutex flow |
 | [iOS setup](docs/platform-specific/ios/info-plist.md) | `Info.plist` configuration — read before shipping |
-| [Migration guide](docs/MIGRATION_GUIDE.md) | Upgrading to 2.5.0, to 2.4.0 (and from v1.x → 2.x) |
+| [Migration guide](docs/MIGRATION_GUIDE.md) | Upgrading to 3.0.0, 2.5.0, 2.4.0, and from v1.x → 2.x |
 | [Service checking](docs/grant-core/SERVICES.md) | Combining permission and hardware service checks |
 | [Support policy](SUPPORT.md) | Versioning, supported versions, platform support, and what Grant will not do |
 | [Manual injection](docs/MANUAL_INJECTION.md) | Using Grant without a DI framework |
@@ -457,6 +460,10 @@ Run `./gradlew :grant-core:allTests` before submitting a PR.
 
 Apache License 2.0 — see [LICENSE](LICENSE).
 
+---
+
 <div align="center">
-<sub>Built by BrewKits</sub>
+
+**[BrewKits](https://brewkits.dev)** &nbsp;·&nbsp; [Library Page](https://brewkits.dev/libraries/grant) &nbsp;·&nbsp; [Maven Central](https://central.sonatype.com/artifact/dev.brewkits/grant-core) &nbsp;·&nbsp; [API Reference](https://brewkits.dev/Grant/) &nbsp;·&nbsp; [Issues](https://github.com/brewkits/Grant/issues)
+
 </div>
