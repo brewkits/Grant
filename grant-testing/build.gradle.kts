@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "dev.brewkits"
-version = "3.0.0"
+version = "3.0.1"
 
 kotlin {
     androidTarget {
@@ -124,12 +124,12 @@ publishing {
     publications.configureEach {
         (this as? MavenPublication)?.let {
             groupId = "dev.brewkits"
-            version = "3.0.0"
+            version = "3.0.1"
 
             pom {
                 name.set("KMP Grant Testing")
                 description.set("Official test doubles (FakeGrantManager, FakeServiceManager, MultiGrantFakeManager, FakeGrantStore) for testing code that depends on KMP Grant")
-                url.set("https://github.com/brewkits/grant")
+                url.set("https://github.com/brewkits/Grant")
 
                 licenses {
                     license {
@@ -141,8 +141,8 @@ publishing {
                 developers {
                     developer {
                         id.set("brewkits")
-                        name.set("Brewkits")
-                        email.set("vietnguyentuan@gmail.com")
+                        name.set("BrewKits")
+                        email.set("datacenter111@gmail.com")
                     }
                 }
 

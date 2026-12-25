@@ -1,25 +1,70 @@
 # Grant Library — Roadmap
 
-> **2026-11-06 development update:** `2.7.0-alpha01` prepares the macOS Apple Silicon
-> Desktop preview for publication, adds its BOM constraint and capability query, and verifies
-> a separate staged-Maven consumer. Windows x64 privacy checks/settings and cross-host CI
-> are implemented in the same preview. [Linux roadmap](docs/LINUX_ROADMAP.md).
-> Not uploaded to Central; manual consent and distribution
-> gates remain open. See [validation evidence](docs/DESKTOP_PREVIEW_VALIDATION.md).
-> The roadmap/version notes below describe the earlier release plan.
-
-> Last updated: 2026-09-12 · Current stable: **v2.6.0** (`AppGrant.USE_FULL_SCREEN_INTENT` +
-> `GrantHandler.autoRefreshOnForeground()` — see the **v2.6.0** section immediately below).
-> JS/Wasm (Tier 1) and the macOS camera/microphone bridge (Tier 2, unpublished — `grant-desktop`
-> is Gradle-only, not in `create-grant-maven-bundle-auto.sh`'s `MODULES`) shipped a version
-> earlier, in v2.4.0, ahead of the original sequencing below. Next up: **Group UX** (v2.7.0
-> below) and **Windows Tier 2.5** (v2.8.0 below, the only multi-platform scope still open) —
-> those labels are planning buckets, not commitments, and have already moved twice now (see this
-> file's own v2.4.0/v2.5.0/v2.6.0 history) when other work landed first.
+> Last updated: 2026-12-25 · Current stable: **v3.0.0** (2026-11-15), on Maven Central as
+> `dev.brewkits:grant-bom:3.0.0`, including the `grant-desktop` preview (macOS Apple Silicon and
+> Windows x64 camera/microphone). 3.0.0 moved Location, Gallery and Camera out of `grant-core`
+> (#91) and absorbed the Desktop preview first shipped as the `v2.7.0-alpha01` pre-release
+> (2026-11-08). What is still open is listed under **Outstanding after 3.0.0** below. See
+> [validation evidence](docs/DESKTOP_PREVIEW_VALIDATION.md) and the [Linux roadmap](docs/LINUX_ROADMAP.md).
+>
+> The version headings further down (v2.4.x to v2.9.0) are the earlier planning buckets. They
+> are kept as the record of how each decision was reached; version numbers come from the
+> modules' `build.gradle.kts`, not from these labels. **Group UX** (still labelled v2.7.0) is the
+> one planned feature that has not landed.
 
 ---
 
 ## 🛠️ In Progress / Upcoming
+
+### Outstanding after 3.0.0
+
+*First recorded on 2026-11-08 after the 2.7.0-alpha01 audit (PR #90, closed without merging),
+re-checked against `main` at 3.0.0 on 2026-12-25. Planning notes, not commitments. Items marked
+**(owner)** need something only the maintainer has (certificates, devices).*
+
+**Release hardening**
+- [ ] **(owner)** Authenticode-sign `GrantWindowsBridge.dll` (SmartScreen/AV may warn on an unsigned DLL).
+- [ ] **(owner)** Sign and notarize the macOS `libGrantDesktopBridge.dylib` for distribution.
+- [x] `release.yml` sets `prerelease: false` on every `v*` tag. Derive it from the tag (`-alpha`/`-beta`/`-rc`
+  ⇒ pre-release) so an alpha is never published as a full release.
+- [x] `create-grant-maven-bundle-auto.sh` hides `gpg` errors and prints "No GPG key found". A stale
+  `~/.gnupg/public-keys.d/pubring.db.lock` caused exactly that once; the pre-flight should print the real error.
+
+**Dependencies**
+- [ ] Kotlin 2.4.10 → 2.4.21 (#87) and Compose Multiplatform 1.11.1 → 1.12.2 (#86), open since 2026-10-01.
+
+**Platform behaviour**
+- [x] Android `openSettings(grant)` still opens the app-details page for every grant. Exact alarms,
+  full-screen intents and notifications have their own screens, and the toggle is not on app details.
+
+**Verification gaps (not observed on a device yet)**
+- [ ] iOS Precise-Location-off ⇒ `PARTIAL_GRANTED` is only unit-tested with given values. Verify with an
+  XCUITest (system permission alerts can be driven automatically), not manual taps.
+- [ ] **(owner)** `grant-tracking` (ATT) status mapping and the foreground-active rule on a real device.
+- [ ] **(owner)** Web: a Compose-for-Web sample clicked through real camera/notification prompts in Chrome and Firefox.
+- [ ] **(owner)** macOS: Allow / Don't Allow / revoke through the published artifact (only the read path and
+  Allow were observed).
+- [ ] **(owner)** Windows: interactive Settings/privacy-toggle check, a machine with a real camera, packaged vs
+  full-trust behaviour of `DeviceAccessInformation`.
+- [ ] Android API 26–32 notification flow: `request(NOTIFICATION)` opens notification settings and then reports
+  `DENIED_ALWAYS`, so a settings-guide dialog may appear on top of that screen. Confirm the UX on a device.
+
+**Test infrastructure**
+- [ ] Three `GrantRequestActivityTest` cases are `@Ignore`d (flaky on an API 34 emulator, also on the
+  pre-change code; root cause unknown). The instrumented suite is not run in CI.
+- [ ] `iosX64` tests have never executed: add a `macos-15-intel` job before those runners retire in Fall 2027.
+
+**Design decisions to revisit**
+- [ ] iOS `ServiceType.WIFI` reports `ENABLED` because iOS cannot read the radio, and `ServiceStatus.UNKNOWN`
+  counts as not ready. Decide whether `GrantAndServiceChecker` should treat an unreadable service differently.
+- [ ] `GrantLogger` is off by default, so every "log at minimum" in the library is invisible unless the app
+  enables it. Consider an error-level default or a one-time notice.
+- [ ] `GrantHandler.request(onGranted)` silently drops a duplicate call and swallows exceptions, while
+  `requestSuspend` throws. Align the error contract.
+
+**Not started, waits for a real consumer or a maintainer decision**: Group UX priming (below), Health
+Connect/HealthKit (architecture choice, see v2.9.0), `grant-reminders`, Speech Recognition/HomeKit,
+macOS location/contacts/calendar handlers, Intel macOS, Windows ARM64 JVM, Linux (see the Linux roadmap).
 
 ### v2.6.0 — permission-library functionality audit ✅ *shipped*
 
@@ -254,14 +299,15 @@ just unit tests.
 
 **Tier 1 (JS/Wasm) and the `jvm()` half of Tier 2 (macOS camera/microphone) actually shipped in
 v2.4.0** — see the note at the top of that section above. What's left under this heading, and
-what actually defines v2.8.0's remaining scope, is **Tier 2.5 (Windows)**, not started.
+what actually defines v2.8.0's remaining scope, is **Tier 2.5 (Windows)**, which shipped as a read-only
+preview in 2.7.0-alpha01 and 3.0.0 (see Tier 2.5 below).
 
 *Origin: a full-market survey found no general-purpose KMP permission library with working desktop or web support. The closest by reach, **Calf** (1642 ★), ships a `desktopMain` source set for permissions, but `launchMultiplePermissionRequest()` there is an empty function body — it compiles and does nothing. The rule this expansion follows throughout: **a platform ships only when its permission flow is real, verified on the actual OS, and covered by a test that would fail if the implementation regressed to a no-op** — never a silently-inert stub.*
 
 **Scope decisions:**
 - **JS/Wasm**: `js{browser()}` + `wasmJs{browser()}` on `grant-core`, real `navigator.permissions`/`getUserMedia`/`Notification`/`Geolocation`. Shipped (PR #71) — 358/358 tests pass on both targets in real headless Chrome. See Tier 1 below.
 - **macOS**: via JVM/Compose Desktop (`jvm()` + a Kotlin/Native `.dylib` bridge to TCC via JNA), not a standalone Kotlin/Native target — serves real Compose Desktop apps, which the Kotlin/Native-klib path cannot (a klib can't be consumed by a JVM app).
-- **Windows**: planned as service-check only, through `ServiceManager`/`ServiceType` — never through `GrantManager`/`AppGrant`. The only registry-readable signal (`CapabilityAccessManager\ConsentStore`) is a **global** Win32 toggle, not per-app consent; routing it through `AppGrant`/`request()` would imply a request flow that does not exist. Not started.
+- **Windows**: planned as service-check only, through `ServiceManager`/`ServiceType` — never through `GrantManager`/`AppGrant`. The only registry-readable signal (`CapabilityAccessManager\ConsentStore`) is a **global** Win32 toggle, not per-app consent; routing it through `AppGrant`/`request()` would imply a request flow that does not exist. *Superseded:* the 3.0.0 preview reads in-process WinRT device-class access instead of the registry, exposed as `WindowsPrivacyStatus` and as read-only `GrantManager` handlers (see Tier 2.5 below).
 - **Linux**: out of scope — no cross-distro standard signal to read at all.
 
 **Tier 1 — JS / Wasm (browser)** ✅ *shipped*
@@ -293,7 +339,9 @@ what actually defines v2.8.0's remaining scope, is **Tier 2.5 (Windows)**, not s
 - [x] **Deliberate plugin-set divergence, now documented rather than silently inconsistent**: `grant-desktop` gains `dokka` (it has real public API, and it joins the root aggregation), but not `cyclonedx` (every other module's SBOM task binds `releaseRuntimeClasspath`, an Android configuration this module has no target for — copying it would fail at configuration time) and not `kover` (a coverage floor on a thin bridge whose behaviour only a signed `.app` against real TCC can exercise would measure the wrong thing).
 
 - [ ] **Still not verified, and not claimed**: the `DENIED_ALWAYS` mapping from an actual user denial. macOS deliberately refuses synthesised clicks on a TCC dialog, so "Don't Allow" needs a human; the mapping is currently backed only by code inspection (`AVAuthorizationStatus` 1/2 → `DENIED_ALWAYS`) and the JVM-side unit tests. The microphone *dialog* likewise has not been clicked, though its status path is shared with camera's and reads correctly.
-- [ ] **Still not done, tracked rather than dropped**: location/contacts/calendar handlers; the `macosX64` slice (also newly KGP-deprecated — "target will be removed in a future release" — a second, independent reason not to add it speculatively); per-permission Settings deep links (currently always the Camera pane); publishing wiring (`grant-desktop` isn't yet in `create-grant-maven-bundle-auto.sh`'s `MODULES` array or the eight-module version-bump list, and gets its SBOM at that point).
+- [x] **Publishing wiring** — `grant-desktop` is in `create-grant-maven-bundle-auto.sh`'s `MODULES` and in `grant-bom`, published as a preview with 2.7.0-alpha01 and 3.0.0 (closes #88).
+- [x] **Per-permission Settings deep links** — `GrantManager.openSettings(grant)` (2.7.0-alpha01); Microphone opens the Microphone privacy page instead of always Camera.
+- [ ] **Still not done, tracked rather than dropped**: location/contacts/calendar handlers; the `macosX64` slice (also newly KGP-deprecated — "target will be removed in a future release" — a second, independent reason not to add it speculatively).
 
 **Tier 2.5 — Windows privacy access — preview implementation**
 
@@ -414,6 +462,26 @@ from `create-grant-maven-bundle-auto.sh`'s `MODULES` array, so nothing about it 
   Stability section for the full note.
 
 ## ✅ Released
+
+### v3.0.0 (2026-11-15)
+- **Breaking (iOS)**: Location, Gallery and Camera/Microphone moved out of `grant-core` into the opt-in
+  `grant-location`, `grant-gallery` and `grant-camera` modules (#91), so a core-only app no longer links
+  `CoreLocation`, `Photos` or `AVFoundation` (ITMS-90683 risk). A missing module fails fast in debug builds.
+- `IosServiceRegistry`, and a CI linkage check (`scripts/check-ios-linkage.sh`) on real release binaries.
+- Absorbs the Desktop preview from 2.7.0-alpha01; `grant-desktop` 3.0.0 is on Maven Central.
+- Android: real-clock Activity-start timeout (#95).
+
+### v2.7.0-alpha01 (2026-11-08, pre-release)
+- **`grant-desktop` published** (preview): macOS Apple Silicon camera/microphone with the permission request,
+  Windows x64 camera/microphone state through `GrantManager` (read-only), pinned by `grant-bom`. Closes #88.
+- **`GrantManager.openSettings(grant)`** (additive): Camera and Microphone open their own privacy page.
+- **Audit fixes** — Android: `request()` no longer hangs when the system blocks the dialog launch, `checkStatus()`
+  no longer waits behind an open dialog, second denial ⇒ `DENIED_ALWAYS`, API<33 notification request, batch and
+  launch-guard fixes, `LOCATION_ALWAYS` honours a registered launcher. iOS: `request(LOCATION)` no longer returns
+  before the user answers, `checkStatus()` no longer queues behind a pending request. Koin (Android):
+  `ServiceManager` no longer crashes without a manual `ServiceFactory.init`.
+- **Behaviour changes**: iOS reduced-accuracy location ⇒ `PARTIAL_GRANTED`; iOS `LOCAL_NETWORK` ⇒ `NOT_DETERMINED`;
+  uninitialised iOS optional module / unhandled iOS `RawPermission` ⇒ `DENIED_ALWAYS`. See `CHANGELOG.md`.
 
 ### v2.6.0 (2026-09-12)
 - **`AppGrant.USE_FULL_SCREEN_INTENT`** — Android 14+ special-app-access permission for
