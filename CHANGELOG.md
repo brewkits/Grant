@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-25
+
+Patch release: an Android 17 location-button warning and platform docs. No public API change.
+
 ### Added (Android)
 
 - One-time warning on Android 17+ when `ACCESS_FINE_LOCATION` is declared with
@@ -21,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   and how it sits next to `AppGrant.LOCATION`.
 - Android 18: `ACCESS_MEDIA_LOCATION` no longer governs Photo Picker location for apps
   targeting API 38; use `MediaStore.EXTRA_REQUEST_LOCATION_METADATA_ACCESS`.
+- Installation guide and roadmap brought up to date after 3.0.1 (desktop targets, current release).
 
 ## [3.0.1] - 2026-12-25
 
