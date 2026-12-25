@@ -104,8 +104,8 @@ kotlin {
 >
 > **Desktop (JVM) target?** `grant-core` publishes a minimal `jvm()` actual that reports every
 > permission as unsupported — it exists only so the optional `grant-desktop` module (a
-> macOS-only Compose Desktop camera/microphone bridge, on Maven Central as a preview from 3.0.0) has something
-> to extend. There is no supported cross-platform desktop permission flow here yet; see
+> Compose Desktop camera/microphone module: requests on macOS Apple Silicon, read-only status and
+> Settings links on Windows x64; on Maven Central as a preview from 3.0.0) has something to extend. There is no supported cross-platform desktop permission flow here yet; see
 > `ROADMAP.md` for what's planned.
 
 ## Platform Setup
