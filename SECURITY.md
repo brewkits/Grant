@@ -7,7 +7,8 @@ We are committed to keeping **Grant** secure for the Kotlin Multiplatform commun
 | Version | Supported          |
 | ------- | ------------------ |
 | 3.x.x   | :white_check_mark: |
-| < 3.0.0 | :x: (please upgrade) |
+| 2.x.x   | Security fixes only, until 2027-05-15 (six months after 3.0.0, see [SUPPORT.md](SUPPORT.md)) |
+| < 2.0.0 | :x: (please upgrade) |
 
 ## Reporting a Vulnerability
 
