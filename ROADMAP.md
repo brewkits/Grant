@@ -34,7 +34,7 @@ re-checked against `main` at 3.0.0 on 2026-12-25. Planning notes, not commitment
 - [ ] Kotlin 2.4.10 → 2.4.21 (#87) and Compose Multiplatform 1.11.1 → 1.12.2 (#86), open since 2026-10-01.
 
 **Platform behaviour**
-- [x] Android `openSettings(grant)` still opens the app-details page for every grant. Exact alarms,
+- [ ] Android `openSettings(grant)` still opens the app-details page for every grant. Exact alarms,
   full-screen intents and notifications have their own screens, and the toggle is not on app details.
 
 **Verification gaps (not observed on a device yet)**
