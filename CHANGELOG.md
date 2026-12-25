@@ -8,6 +8,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed (Android)
+
+- `openSettings(grant)` opens the screen that holds the grant's toggle: "Alarms & reminders" for
+  `SCHEDULE_EXACT_ALARM` (API 31+), "Full screen notifications" for `USE_FULL_SCREEN_INTENT`
+  (API 34+) and the app's notification settings for `NOTIFICATION`. It used to open the
+  app-details page, where none of these toggles are. `GrantHandler`'s settings guide uses this
+  call, so its "Open Settings" button now lands on the right screen. Other grants still open app
+  details, and app details is the fallback if a screen cannot be started.
+
 ## [3.0.0] - 2026-11-15
 
 3.0.0 absorbs the Desktop preview that was planned as 2.7.0-alpha01 (its entries follow the
