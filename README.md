@@ -59,6 +59,7 @@ fun CameraScreen(viewModel: CameraViewModel) {
 - **Browser target** (`grant-core` only) — real `navigator.permissions`/`getUserMedia`/`Notification`/`Geolocation` checks for Camera, Microphone, Location, and Notification on `js` and `wasmJs`, the latter specifically for Compose Multiplatform Web. Every other grant honestly reports unsupported rather than a fabricated `GRANTED`.
 - **Permission groups as one unit** — `GrantGroupHandler` requests several permissions in a single batch, drives one `StateFlow` for the whole group, and fires `onAllGranted` only when every one is satisfied.
 - **Funnel analytics** — attach an optional `GrantEventListener` to any handler and observe every stage: requested, granted, denied, rationale shown, settings guide shown, settings opened.
+- **Settings guide that lands on the right screen** — when a permission can only be fixed in Settings, `GrantHandler` opens the screen that holds its toggle: Alarms & reminders for exact alarms, Full screen notifications, and the app's notification settings on Android; the Camera or Microphone privacy page on macOS and Windows. Everything else opens the app's own settings page.
 - **Service-state checks** — one call answers both "is the permission granted?" and "is GPS/Bluetooth actually on?".
 - **Material 3 dialogs** — optional `grant-compose` module renders the rationale and settings-guide flow out of the box.
 - **Heavily tested** — 2,100+ test executions across Android and iOS targets on every build, including concurrency-stress, regression, and process-death suites.
@@ -73,9 +74,9 @@ A [BOM](#versioning-with-the-bom) keeps every module's version in sync without r
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // 3.0.0 is on Maven Central. On 2.x, drop the grant-location / grant-gallery /
+            // 3.0.x is on Maven Central. On 2.x, drop the grant-location / grant-gallery /
             // grant-camera lines (those were in grant-core).
-            implementation(platform("dev.brewkits:grant-bom:3.0.0")) // pins every dev.brewkits:grant-* line below
+            implementation(platform("dev.brewkits:grant-bom:3.0.1")) // pins every dev.brewkits:grant-* line below
             implementation("dev.brewkits:grant-core")
 
             // Optional
@@ -103,7 +104,7 @@ kotlin {
 ```
 
 No BOM? Every artifact above also resolves with an explicit version, e.g.
-`implementation("dev.brewkits:grant-core:3.0.0")`.
+`implementation("dev.brewkits:grant-core:3.0.1")`.
 
 **Android** needs no setup: Grant ships a self-contained transparent Activity, so `request()` opens the system dialog from anywhere. Prefer your own `ActivityResultLauncher`? Register it once with `grantManager.setLauncher(...)` and Grant uses it instead.
 
