@@ -10,7 +10,7 @@
 
 set -e
 
-VERSION="3.0.0"
+VERSION="3.0.1"
 GROUP_PATH="dev/brewkits"
 BUNDLE_NAME="grant-v${VERSION}-bundle.jar"
 OUTPUT_DIR="maven-central-artifacts/v${VERSION}"
@@ -64,8 +64,22 @@ if ! command -v gpg &> /dev/null; then
     exit 1
 fi
 
-if ! gpg --list-secret-keys 2>/dev/null | grep -q "brewkits\|vietnguyentuan"; then
-    echo "❌ No GPG key found"
+# Keep gpg's own output: a stale keyring lock (for example
+# ~/.gnupg/public-keys.d/pubring.db.lock left by a dead process on another hostname) makes
+# --list-secret-keys fail, and hiding that error made it look like the key was missing.
+if ! GPG_KEYS_OUTPUT=$(gpg --list-secret-keys 2>&1); then
+    echo "❌ gpg --list-secret-keys failed:"
+    echo "$GPG_KEYS_OUTPUT" | sed 's/^/   /'
+    echo "   Check for a stale lock in ~/.gnupg (e.g. public-keys.d/pubring.db.lock) before assuming the key is missing."
+    exit 1
+fi
+
+if ! echo "$GPG_KEYS_OUTPUT" | grep -q "brewkits\|vietnguyentuan"; then
+    echo "❌ No GPG secret key for brewkits/vietnguyentuan in this keyring."
+    if echo "$GPG_KEYS_OUTPUT" | grep -qi "error\|lock\|failed"; then
+        echo "   gpg reported:"
+        echo "$GPG_KEYS_OUTPUT" | grep -i "error\|lock\|failed" | sed 's/^/   /'
+    fi
     exit 1
 fi
 

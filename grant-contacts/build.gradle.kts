@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "dev.brewkits"
-version = "3.0.0"
+version = "3.0.1"
 
 kotlin {
     androidTarget {
@@ -89,12 +89,12 @@ publishing {
     publications.configureEach {
         (this as? MavenPublication)?.let {
             groupId = "dev.brewkits"
-            version = "3.0.0"
+            version = "3.0.1"
 
             pom {
                 name.set("KMP Grant Contacts")
-                description.set("Contacts permission handler for KMP Grant")
-                url.set("https://github.com/brewkits/grant")
+                description.set("Contacts permission handler for KMP Grant (isolates Contacts framework on iOS).")
+                url.set("https://github.com/brewkits/Grant")
 
                 licenses {
                     license {
@@ -106,8 +106,8 @@ publishing {
                 developers {
                     developer {
                         id.set("brewkits")
-                        name.set("Brewkits")
-                        email.set("vietnguyentuan@gmail.com")
+                        name.set("BrewKits")
+                        email.set("datacenter111@gmail.com")
                     }
                 }
 

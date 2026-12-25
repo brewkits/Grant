@@ -1,19 +1,21 @@
 <div align="center">
 
-<img src="assets/logo.svg" height="120" alt="Grant logo" />
+<img src="assets/logo.svg" height="108" alt="Grant logo" />
 
 # Grant
 
-**Type-safe permission management for Kotlin Multiplatform — Android, iOS & Browser**
+**Type-safe, ViewModel-first permission management for Kotlin Multiplatform — Android, iOS & Web (JS / Wasm)**
 
-[![Maven Central](https://img.shields.io/maven-central/v/dev.brewkits/grant-core?style=flat-square&color=7F52FF&label=maven%20central)](https://central.sonatype.com/artifact/dev.brewkits/grant-core)
+*Zero Activity/Fragment bindings · Process-death recovery · iOS `Info.plist` crash guard · Opt-in iOS framework isolation*
+
+[![Maven Central](https://img.shields.io/maven-central/v/dev.brewkits/grant-core?style=flat-square&color=4F46E5&label=Maven%20Central)](https://central.sonatype.com/artifact/dev.brewkits/grant-core)
 [![CI](https://img.shields.io/github/actions/workflow/status/brewkits/Grant/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/brewkits/Grant/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/brewkits/Grant/codeql.yml?branch=main&style=flat-square&label=CodeQL)](https://github.com/brewkits/Grant/security/code-scanning)
-[![Kotlin](https://img.shields.io/badge/kotlin-2.4.10-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![Platforms](https://img.shields.io/badge/platforms-android%20%7C%20ios%20%7C%20js%20%7C%20wasm-555?style=flat-square)](https://kotlinlang.org/docs/multiplatform.html)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)](LICENSE)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.x-7F52FF?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Platforms](https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20JS%20%7C%20Wasm-1F2937?style=flat-square)](https://kotlinlang.org/docs/multiplatform.html)
+[![License](https://img.shields.io/badge/License-Apache%202.0-2563EB?style=flat-square)](LICENSE)
 
-[Documentation](docs/README.md) · [API reference](https://brewkits.dev/Grant/) · [Quick start](docs/getting-started/quick-start.md) · [Why Grant?](#why-grant) · [Demo app](docs/demo/DEMO_GUIDE.md)
+[Installation](#installation) &nbsp;·&nbsp; [Usage](#usage) &nbsp;·&nbsp; [Why Grant?](#why-grant) &nbsp;·&nbsp; [API Reference](https://brewkits.dev/Grant/) &nbsp;·&nbsp; [Documentation](docs/README.md) &nbsp;·&nbsp; [Demo App](docs/demo/DEMO_GUIDE.md)
 
 </div>
 
@@ -57,6 +59,7 @@ fun CameraScreen(viewModel: CameraViewModel) {
 - **Browser target** (`grant-core` only) — real `navigator.permissions`/`getUserMedia`/`Notification`/`Geolocation` checks for Camera, Microphone, Location, and Notification on `js` and `wasmJs`, the latter specifically for Compose Multiplatform Web. Every other grant honestly reports unsupported rather than a fabricated `GRANTED`.
 - **Permission groups as one unit** — `GrantGroupHandler` requests several permissions in a single batch, drives one `StateFlow` for the whole group, and fires `onAllGranted` only when every one is satisfied.
 - **Funnel analytics** — attach an optional `GrantEventListener` to any handler and observe every stage: requested, granted, denied, rationale shown, settings guide shown, settings opened.
+- **Settings guide that lands on the right screen** — when a permission can only be fixed in Settings, `GrantHandler` opens the screen that holds its toggle: Alarms & reminders for exact alarms, Full screen notifications, and the app's notification settings on Android; the Camera or Microphone privacy page on macOS and Windows. Everything else opens the app's own settings page.
 - **Service-state checks** — one call answers both "is the permission granted?" and "is GPS/Bluetooth actually on?".
 - **Material 3 dialogs** — optional `grant-compose` module renders the rationale and settings-guide flow out of the box.
 - **Heavily tested** — 2,100+ test executions across Android and iOS targets on every build, including concurrency-stress, regression, and process-death suites.
@@ -71,9 +74,9 @@ A [BOM](#versioning-with-the-bom) keeps every module's version in sync without r
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            // 3.0.0 is on Maven Central. On 2.x, drop the
-            // grant-location / grant-gallery / grant-camera lines (those were in grant-core).
-            implementation(platform("dev.brewkits:grant-bom:3.0.0")) // pins every dev.brewkits:grant-* line below
+            // 3.0.x is on Maven Central. On 2.x, drop the grant-location / grant-gallery /
+            // grant-camera lines (those were in grant-core).
+            implementation(platform("dev.brewkits:grant-bom:3.0.1")) // pins every dev.brewkits:grant-* line below
             implementation("dev.brewkits:grant-core")
 
             // Optional
@@ -101,7 +104,7 @@ kotlin {
 ```
 
 No BOM? Every artifact above also resolves with an explicit version, e.g.
-`implementation("dev.brewkits:grant-core:3.0.0")`.
+`implementation("dev.brewkits:grant-core:3.0.1")`.
 
 **Android** needs no setup: Grant ships a self-contained transparent Activity, so `request()` opens the system dialog from anywhere. Prefer your own `ActivityResultLauncher`? Register it once with `grantManager.setLauncher(...)` and Grant uses it instead.
 
@@ -135,9 +138,9 @@ GrantLocationAlways.shared.initialize()  // if you added grant-location-always
 
 ### Desktop and Web projects
 
-`grant-desktop:2.6.0` is not published to Maven Central and is excluded from that version's BOM.
-**3.0.0** (which absorbs the planned 2.7.0) adds Desktop publication and BOM wiring as a preview.
-It has not been uploaded to Central. See the [Desktop preview guide](grant-desktop/README.md).
+`grant-desktop` is published to Maven Central from **3.0.0** (which absorbs the planned 2.7.0) and is
+included in the 3.0.0 BOM, as a preview. `grant-desktop:2.6.0` was never published. See the
+[Desktop preview guide](grant-desktop/README.md).
 Native permission requests support camera and microphone on **macOS Apple Silicon**.
 The preview also adds **Windows x64 privacy status checks and Settings navigation**; these
 are separate from native permission requests. [Linux roadmap](docs/LINUX_ROADMAP.md).
@@ -154,7 +157,7 @@ for a complete source-set example and the experimental macOS development path.
 ### Versioning with the BOM
 
 `grant-bom` is a Maven BOM (a Gradle `java-platform`, not a code module) that pins every other
-published `dev.brewkits:grant-*` artifact to the same version (`grant-desktop` is excluded in 2.6.0; included in the upcoming preview). Add it once with `platform(...)` and every
+published `dev.brewkits:grant-*` artifact to the same version (`grant-desktop` is included from 3.0.0; it was excluded in 2.6.0). Add it once with `platform(...)` and every
 other Grant dependency in the same source set can drop its version string — one line to bump
 instead of nine, and no risk of accidentally mixing `grant-core:2.4.0` with `grant-tracking:2.3.0`
 in the same build (`AppGrant`'s enum ordinals are inlined at compile time, so a version mismatch
@@ -336,6 +339,7 @@ Most KMP permission libraries are thin wrappers around the native APIs. Grant is
 | Process-death recovery | built-in | ❌ | manual |
 | Service checks (GPS/BT/Health) | ✅ | ❌ | ❌ |
 | Android 14 partial access | ✅ | partial | ✅ |
+| Browser (`js` / `wasmJs`) | ✅ | ❌ | ❌ |
 | Custom permissions | ✅ | limited | limited |
 
 ## Engineering rigor
@@ -439,7 +443,7 @@ ceremony, not speed.
 | [Quick start](docs/getting-started/quick-start.md) | Request your first permission in five minutes |
 | [Architecture](docs/grant-core/ARCHITECTURE.md) | Concurrency, state machines, and the mutex flow |
 | [iOS setup](docs/platform-specific/ios/info-plist.md) | `Info.plist` configuration — read before shipping |
-| [Migration guide](docs/MIGRATION_GUIDE.md) | Upgrading to 2.5.0, to 2.4.0 (and from v1.x → 2.x) |
+| [Migration guide](docs/MIGRATION_GUIDE.md) | Upgrading to 3.0.0, 2.5.0, 2.4.0, and from v1.x → 2.x |
 | [Service checking](docs/grant-core/SERVICES.md) | Combining permission and hardware service checks |
 | [Support policy](SUPPORT.md) | Versioning, supported versions, platform support, and what Grant will not do |
 | [Manual injection](docs/MANUAL_INJECTION.md) | Using Grant without a DI framework |
@@ -457,6 +461,10 @@ Run `./gradlew :grant-core:allTests` before submitting a PR.
 
 Apache License 2.0 — see [LICENSE](LICENSE).
 
+---
+
 <div align="center">
-<sub>Built by BrewKits</sub>
+
+**[BrewKits](https://brewkits.dev)** &nbsp;·&nbsp; [Library Page](https://brewkits.dev/libraries/grant) &nbsp;·&nbsp; [Maven Central](https://central.sonatype.com/artifact/dev.brewkits/grant-core) &nbsp;·&nbsp; [API Reference](https://brewkits.dev/Grant/) &nbsp;·&nbsp; [Issues](https://github.com/brewkits/Grant/issues)
+
 </div>
