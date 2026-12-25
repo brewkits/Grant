@@ -40,7 +40,7 @@ dependencyResolutionManagement {
 Add the modules you need to your shared module's `commonMain` source set. Only
 `grant-core` is required — every other module is optional.
 
-> **Version note:** this snippet describes 3.0.1. 3.0.0 is on Maven Central with the same
+> **Version note:** this snippet describes 3.0.2. 3.0.0 is on Maven Central with the same
 > module set, so the snippet also works with `3.0.0`. On 2.x, Camera, Microphone, Gallery and foreground Location are part of
 > `grant-core`: leave out the `grant-location`, `grant-gallery` and `grant-camera` lines.
 > All Grant modules must use the same version.
@@ -50,23 +50,23 @@ Add the modules you need to your shared module's `commonMain` source set. Only
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("dev.brewkits:grant-core:3.0.1")            // Required
+            implementation("dev.brewkits:grant-core:3.0.2")            // Required
 
-            implementation("dev.brewkits:grant-compose:3.0.1")         // Optional: Compose dialogs
-            implementation("dev.brewkits:grant-core-koin:3.0.1")       // Optional: Koin DI support
+            implementation("dev.brewkits:grant-compose:3.0.2")         // Optional: Compose dialogs
+            implementation("dev.brewkits:grant-core-koin:3.0.2")       // Optional: Koin DI support
 
             // Optional: add only the permission modules you actually use on iOS.
             // Omitting a module means its iOS framework is never linked — no phantom
             // NSUsageDescription keys for that module.
-            implementation("dev.brewkits:grant-location:3.0.1")        // Optional: Location, when in use (iOS CoreLocation)
-            implementation("dev.brewkits:grant-gallery:3.0.1")         // Optional: Gallery / Storage (iOS Photos)
-            implementation("dev.brewkits:grant-camera:3.0.1")          // Optional: Camera + Microphone (iOS AVFoundation)
-            implementation("dev.brewkits:grant-contacts:3.0.1")        // Optional: Contacts (iOS CNContactStore)
-            implementation("dev.brewkits:grant-calendar:3.0.1")        // Optional: Calendar (iOS EventKit)
-            implementation("dev.brewkits:grant-motion:3.0.1")          // Optional: Motion (iOS CoreMotion)
-            implementation("dev.brewkits:grant-bluetooth:3.0.1")       // Optional: Bluetooth (iOS CoreBluetooth)
-            implementation("dev.brewkits:grant-location-always:3.0.1") // Optional: background "always" location (iOS requestAlwaysAuthorization)
-            implementation("dev.brewkits:grant-tracking:3.0.1")        // Optional: App Tracking Transparency (iOS ATTrackingManager)
+            implementation("dev.brewkits:grant-location:3.0.2")        // Optional: Location, when in use (iOS CoreLocation)
+            implementation("dev.brewkits:grant-gallery:3.0.2")         // Optional: Gallery / Storage (iOS Photos)
+            implementation("dev.brewkits:grant-camera:3.0.2")          // Optional: Camera + Microphone (iOS AVFoundation)
+            implementation("dev.brewkits:grant-contacts:3.0.2")        // Optional: Contacts (iOS CNContactStore)
+            implementation("dev.brewkits:grant-calendar:3.0.2")        // Optional: Calendar (iOS EventKit)
+            implementation("dev.brewkits:grant-motion:3.0.2")          // Optional: Motion (iOS CoreMotion)
+            implementation("dev.brewkits:grant-bluetooth:3.0.2")       // Optional: Bluetooth (iOS CoreBluetooth)
+            implementation("dev.brewkits:grant-location-always:3.0.2") // Optional: background "always" location (iOS requestAlwaysAuthorization)
+            implementation("dev.brewkits:grant-tracking:3.0.2")        // Optional: App Tracking Transparency (iOS ATTrackingManager)
         }
     }
 }
@@ -104,8 +104,8 @@ kotlin {
 >
 > **Desktop (JVM) target?** `grant-core` publishes a minimal `jvm()` actual that reports every
 > permission as unsupported — it exists only so the optional `grant-desktop` module (a
-> macOS-only Compose Desktop camera/microphone bridge, on Maven Central as a preview from 3.0.0) has something
-> to extend. There is no supported cross-platform desktop permission flow here yet; see
+> Compose Desktop camera/microphone module: requests on macOS Apple Silicon, read-only status and
+> Settings links on Windows x64; on Maven Central as a preview from 3.0.0) has something to extend. There is no supported cross-platform desktop permission flow here yet; see
 > `ROADMAP.md` for what's planned.
 
 ## Platform Setup

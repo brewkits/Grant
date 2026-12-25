@@ -1,8 +1,10 @@
 # Grant Library — Roadmap
 
-> Last updated: 2026-12-25 · Current stable: **v3.0.0** (2026-11-15), on Maven Central as
-> `dev.brewkits:grant-bom:3.0.0`, including the `grant-desktop` preview (macOS Apple Silicon and
-> Windows x64 camera/microphone). 3.0.0 moved Location, Gallery and Camera out of `grant-core`
+> Last updated: 2026-12-25 · Current stable: **v3.0.2** (2026-12-25), a patch on top of 3.0.1: an Android 17
+> location-button warning and Android 17/18 permission docs. 3.0.1 made Android
+> `openSettings(grant)` open the right Settings screen, plus release-tooling and docs fixes. 3.0.0
+> (2026-11-15, `dev.brewkits:grant-bom:3.0.0`) includes the `grant-desktop` preview (macOS Apple Silicon and
+> Windows x64 camera/microphone) and moved Location, Gallery and Camera out of `grant-core`
 > (#91) and absorbed the Desktop preview first shipped as the `v2.7.0-alpha01` pre-release
 > (2026-11-08). What is still open is listed under **Outstanding after 3.0.0** below. See
 > [validation evidence](docs/DESKTOP_PREVIEW_VALIDATION.md) and the [Linux roadmap](docs/LINUX_ROADMAP.md).
@@ -462,6 +464,21 @@ from `create-grant-maven-bundle-auto.sh`'s `MODULES` array, so nothing about it 
   Stability section for the full note.
 
 ## ✅ Released
+
+### v3.0.2 (2026-12-25)
+- **Android 17 location button**: a one-time warning when `ACCESS_FINE_LOCATION` is declared with
+  `onlyForLocationButton`, since `request(LOCATION)` can then only report `PARTIAL_GRANTED`. Status mapping
+  is unchanged.
+- Docs: the location button and its Google Play declaration, and Android 18's Photo Picker location change
+  (`EXTRA_REQUEST_LOCATION_METADATA_ACCESS` in place of `ACCESS_MEDIA_LOCATION`).
+
+### v3.0.1 (2026-12-25)
+- **Android `openSettings(grant)`** opens the screen that holds the grant's toggle: Alarms & reminders for
+  `SCHEDULE_EXACT_ALARM` (API 31+), Full screen notifications for `USE_FULL_SCREEN_INTENT` (API 34+), and
+  the app's notification settings for `NOTIFICATION`. App details stays the default and the fallback.
+- `release.yml` marks hyphenated tags as pre-releases; the Maven bundle script shows gpg's real error.
+- Demo cards for Exact Alarms and Full-Screen Notifications; POM metadata, README, `CITATION.cff` and
+  `SECURITY.md` refreshed.
 
 ### v3.0.0 (2026-11-15)
 - **Breaking (iOS)**: Location, Gallery and Camera/Microphone moved out of `grant-core` into the opt-in

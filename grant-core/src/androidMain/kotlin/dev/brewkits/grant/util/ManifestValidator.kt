@@ -64,7 +64,14 @@ public object ManifestValidator {
      * distinct from `false` ("declared, and the flag is missing"), so a caller never warns on
      * a guess.
      */
-    internal fun isBluetoothScanNeverForLocation(context: Context): Boolean? {
+    internal fun isBluetoothScanNeverForLocation(context: Context): Boolean? =
+        requestedPermissionFlag(context, BLUETOOTH_SCAN_PERMISSION, REQUESTED_PERMISSION_NEVER_FOR_LOCATION)
+
+    /**
+     * Reads one `usesPermissionFlags` bit for one declared permission from this app's own
+     * [android.content.pm.PackageInfo]. `null` when it cannot be established.
+     */
+    private fun requestedPermissionFlag(context: Context, permission: String, flag: Int): Boolean? {
         // Same test-environment bypass as isPermissionDeclared: Robolectric's package manager
         // does not model permission flags, so any answer here would be an artefact.
         if (context.packageName == "dev.brewkits.grant.test" ||
@@ -79,17 +86,74 @@ public object ManifestValidator {
                 context.packageName,
                 PackageManager.GET_PERMISSIONS,
             )
-            val names = packageInfo.requestedPermissions ?: return null
-            val flags = packageInfo.requestedPermissionsFlags ?: return null
-            val index = names.indexOf(BLUETOOTH_SCAN_PERMISSION)
-            if (index < 0 || index >= flags.size) return null
-            (flags[index] and REQUESTED_PERMISSION_NEVER_FOR_LOCATION) != 0
+            hasRequestedPermissionFlag(
+                packageInfo.requestedPermissions,
+                packageInfo.requestedPermissionsFlags,
+                permission,
+                flag,
+            )
         } catch (e: Exception) {
             null
         }
     }
 
     private const val BLUETOOTH_SCAN_PERMISSION = "android.permission.BLUETOOTH_SCAN"
+
+    /**
+     * Whether `ACCESS_FINE_LOCATION` is declared with
+     * `android:usesPermissionFlags="onlyForLocationButton"` (Android 17, API 37).
+     *
+     * With that flag the app cannot get precise location from `requestPermissions()`; it can
+     * only get it temporarily, one session at a time, through the system location button
+     * (`androidx.core:core-locationbutton`). Google Play asks apps that target Android 17 and
+     * only need precise location for one-off actions to declare it.
+     *
+     * Same contract as [isBluetoothScanNeverForLocation]: `null` means "cannot establish"
+     * (not declared, arrays absent, lookup failed, or a test environment), never `false`.
+     */
+    internal fun isFineLocationOnlyForLocationButton(context: Context): Boolean? =
+        requestedPermissionFlag(context, FINE_LOCATION_PERMISSION, REQUESTED_PERMISSION_ONLY_FOR_LOCATION_BUTTON)
+
+    /**
+     * Pure lookup behind the manifest-flag checks, split out so it can be tested without a
+     * package manager (Robolectric does not model `requestedPermissionsFlags`).
+     *
+     * Returns `null` when the permission is not declared or the arrays are missing or
+     * mismatched, `true`/`false` when the flag's presence can be read.
+     */
+    internal fun hasRequestedPermissionFlag(
+        names: Array<String>?,
+        flags: IntArray?,
+        permission: String,
+        flag: Int,
+    ): Boolean? {
+        if (names == null || flags == null) return null
+        val index = names.indexOf(permission)
+        if (index < 0 || index >= flags.size) return null
+        return (flags[index] and flag) != 0
+    }
+
+    private const val FINE_LOCATION_PERMISSION = "android.permission.ACCESS_FINE_LOCATION"
+
+    /**
+     * Whether a location request should carry the location-button advisory: Android 17+ (the
+     * flag does not exist below), `ACCESS_FINE_LOCATION` among the permissions being requested,
+     * and the flag definitely set (`null`, "cannot tell", never warns).
+     */
+    internal fun shouldWarnFineLocationIsButtonOnly(
+        sdkInt: Int,
+        requestedPermissions: List<String>,
+        onlyForLocationButton: () -> Boolean?,
+    ): Boolean =
+        sdkInt >= 37 &&
+            FINE_LOCATION_PERMISSION in requestedPermissions &&
+            onlyForLocationButton() == true
+
+    /**
+     * `PackageInfo.REQUESTED_PERMISSION_ONLY_FOR_LOCATION_BUTTON` (API 37), as a literal because
+     * the constant postdates this project's compileSdk (36). Its value is `0x20000` (131072).
+     */
+    internal const val REQUESTED_PERMISSION_ONLY_FOR_LOCATION_BUTTON = 0x20000
 
     /**
      * `PackageInfo.REQUESTED_PERMISSION_NEVER_FOR_LOCATION`, as a literal because the constant
