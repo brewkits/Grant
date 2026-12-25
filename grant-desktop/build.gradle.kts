@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "dev.brewkits"
-version = "3.0.1"
+version = "3.0.2"
 
 kotlin {
     jvmToolchain(17)
@@ -194,7 +194,7 @@ publishing {
     publications.configureEach {
         (this as? MavenPublication)?.let {
             groupId = "dev.brewkits"
-            version = "3.0.1"
+            version = "3.0.2"
 
             pom {
                 name.set("KMP Grant Desktop")

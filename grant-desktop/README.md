@@ -62,7 +62,7 @@ kotlin {
     sourceSets {
         val desktopMain by getting {
             dependencies {
-                implementation(platform("dev.brewkits:grant-bom:3.0.1"))
+                implementation(platform("dev.brewkits:grant-bom:3.0.2"))
                 implementation("dev.brewkits:grant-core")
                 implementation("dev.brewkits:grant-desktop")
             }
