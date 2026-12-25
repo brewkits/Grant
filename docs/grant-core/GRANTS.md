@@ -645,6 +645,16 @@ val galleryGrant = GrantHandler(
 > No iOS equivalent is wired up here; the analogous API there is
 > [`PHPhotoLibrary.presentLimitedLibraryPicker(from:)`](https://developer.apple.com/documentation/photokit/phphotolibrary/presentlimitedlibrarypicker(from:)).
 
+> **Photo location (EXIF GPS) on Android 18.** `ACCESS_MEDIA_LOCATION` is not part of any
+> `AppGrant` (request it as a `RawPermission` if you read media you did not pick). For apps
+> that target Android 18 (API 38), it no longer decides whether the **Photo Picker** returns
+> location: add `MediaStore.EXTRA_REQUEST_LOCATION_METADATA_ACCESS = true` to each
+> `ACTION_PICK_IMAGES` / `ACTION_GET_CONTENT` launch, which shows a per-session location
+> toggle, and treat the user's answer as final for that session. Without the extra, location
+> is redacted. Keep `ACCESS_MEDIA_LOCATION` for devices on Android 17 and lower and for URIs
+> you persisted while targeting 37 or lower. Source:
+> [Android 18 behavior changes](https://developer.android.com/about/versions/18/behavior-changes-18).
+
 ### Gallery — save only (`GALLERY_ADD_ONLY`)
 - **Android**: no permission on API 29+ (scoped storage lets an app insert into its own
   `MediaStore` collections), so this reports `GRANTED` with **no prompt at all**;
@@ -679,6 +689,37 @@ val locationGrant = GrantHandler(
     scope
 )
 ```
+
+#### Android 17: the location button for one-off precise location
+
+Android 17 (API 37) adds a system **location button** that grants precise location for the
+current session after a direct tap, with no permission dialog. It ships as a Jetpack library,
+`androidx.core:core-locationbutton` (alpha), and falls back to the normal permission prompt on
+Android 16 and lower. Google Play asks apps that **target Android 17 and only need precise
+location for one-off actions** (a "near me" search, tagging one post) to use it and to declare
+`ACCESS_FINE_LOCATION` with `android:usesPermissionFlags="onlyForLocationButton"`; apps that
+need precise location continuously (navigation, tracking, geofencing) complete a Play Console
+declaration instead. See
+[Request session-based location access with the location button](https://developer.android.com/guide/topics/permissions/private-alternatives/location-button).
+
+```xml
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"
+    android:usesPermissionFlags="onlyForLocationButton" />
+<uses-permission android:name="android.permission.USE_LOCATION_BUTTON" />
+```
+
+How this fits with Grant:
+
+- Use **`AppGrant.LOCATION`** for the approximate-location part of your app, and the location
+  button for the one-off precise moments.
+- With `onlyForLocationButton` declared, the permission dialog can no longer grant precise
+  location, so `request(LOCATION)` ends at **`PARTIAL_GRANTED`** at best. Grant logs a one-time
+  warning on Android 17+ when it sees the flag, so this is not mistaken for a user choice.
+- The button's own `onPermissionResult` callback is the only signal for the session grant;
+  Android documents no API to read it later, so Grant does not report it as a status.
+- Grant does not wrap the button: the library is still alpha and needs Compose on Android
+  only. Put it in your Android source set next to your `GrantHandler`.
 
 ### Background Location
 - **Android**: `ACCESS_FINE_LOCATION` + `ACCESS_BACKGROUND_LOCATION`
