@@ -10,7 +10,7 @@
 
 set -e
 
-VERSION="3.0.0"
+VERSION="3.0.1"
 GROUP_PATH="dev/brewkits"
 BUNDLE_NAME="grant-v${VERSION}-bundle.jar"
 OUTPUT_DIR="maven-central-artifacts/v${VERSION}"
