@@ -799,9 +799,11 @@ public actual class PlatformGrantDelegate(
      * at, and the flag is the app's own, deliberate declaration.
      */
     private fun warnIfFineLocationIsButtonOnly(androidPermissions: List<String>) {
-        if (Build.VERSION.SDK_INT < 37) return
-        if (Manifest.permission.ACCESS_FINE_LOCATION !in androidPermissions) return
-        if (dev.brewkits.grant.util.ManifestValidator.isFineLocationOnlyForLocationButton(context) != true) return
+        val validator = dev.brewkits.grant.util.ManifestValidator
+        val shouldWarn = validator.shouldWarnFineLocationIsButtonOnly(Build.VERSION.SDK_INT, androidPermissions) {
+            validator.isFineLocationOnlyForLocationButton(context)
+        }
+        if (!shouldWarn) return
         if (!locationButtonWarned.compareAndSet(false, true)) return
         GrantLogger.w(
             TAG,

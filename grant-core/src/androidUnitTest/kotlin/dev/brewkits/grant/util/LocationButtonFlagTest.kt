@@ -13,6 +13,8 @@ import kotlin.test.assertTrue
  * on its pure core. `null` must stay distinct from `false`: the advisory only fires on a
  * definite `true`, never on a guess.
  */
+@org.junit.runner.RunWith(org.robolectric.RobolectricTestRunner::class)
+@org.robolectric.annotation.Config(sdk = [33], manifest = org.robolectric.annotation.Config.NONE)
 class LocationButtonFlagTest {
 
     private val fine = "android.permission.ACCESS_FINE_LOCATION"
@@ -60,5 +62,31 @@ class LocationButtonFlagTest {
         val neverForLocation = 0x10000
         val names = arrayOf(fine)
         assertEquals(false, ManifestValidator.hasRequestedPermissionFlag(names, intArrayOf(neverForLocation), fine, flag))
+    }
+
+    @Test
+    fun `advisory fires only on API 37+ with fine location requested and the flag set`() {
+        val withFine = listOf(coarse, fine)
+        assertTrue(ManifestValidator.shouldWarnFineLocationIsButtonOnly(37, withFine) { true })
+        assertTrue(ManifestValidator.shouldWarnFineLocationIsButtonOnly(38, withFine) { true })
+        assertFalse(ManifestValidator.shouldWarnFineLocationIsButtonOnly(36, withFine) { true })
+        assertFalse(ManifestValidator.shouldWarnFineLocationIsButtonOnly(37, listOf(coarse)) { true })
+        assertFalse(ManifestValidator.shouldWarnFineLocationIsButtonOnly(37, withFine) { false })
+        assertFalse(ManifestValidator.shouldWarnFineLocationIsButtonOnly(37, withFine) { null })
+    }
+
+    @Test
+    fun `flag is not read below API 37 or without fine location`() {
+        var reads = 0
+        ManifestValidator.shouldWarnFineLocationIsButtonOnly(36, listOf(fine)) { reads++; true }
+        ManifestValidator.shouldWarnFineLocationIsButtonOnly(37, listOf(coarse)) { reads++; true }
+        assertEquals(0, reads, "the package manager lookup must be skipped when it cannot matter")
+    }
+
+    @Test
+    fun `manifest readers return null under Robolectric instead of guessing`() {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        assertNull(ManifestValidator.isFineLocationOnlyForLocationButton(context))
+        assertNull(ManifestValidator.isBluetoothScanNeverForLocation(context))
     }
 }

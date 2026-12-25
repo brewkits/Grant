@@ -64,7 +64,14 @@ public object ManifestValidator {
      * distinct from `false` ("declared, and the flag is missing"), so a caller never warns on
      * a guess.
      */
-    internal fun isBluetoothScanNeverForLocation(context: Context): Boolean? {
+    internal fun isBluetoothScanNeverForLocation(context: Context): Boolean? =
+        requestedPermissionFlag(context, BLUETOOTH_SCAN_PERMISSION, REQUESTED_PERMISSION_NEVER_FOR_LOCATION)
+
+    /**
+     * Reads one `usesPermissionFlags` bit for one declared permission from this app's own
+     * [android.content.pm.PackageInfo]. `null` when it cannot be established.
+     */
+    private fun requestedPermissionFlag(context: Context, permission: String, flag: Int): Boolean? {
         // Same test-environment bypass as isPermissionDeclared: Robolectric's package manager
         // does not model permission flags, so any answer here would be an artefact.
         if (context.packageName == "dev.brewkits.grant.test" ||
@@ -79,11 +86,12 @@ public object ManifestValidator {
                 context.packageName,
                 PackageManager.GET_PERMISSIONS,
             )
-            val names = packageInfo.requestedPermissions ?: return null
-            val flags = packageInfo.requestedPermissionsFlags ?: return null
-            val index = names.indexOf(BLUETOOTH_SCAN_PERMISSION)
-            if (index < 0 || index >= flags.size) return null
-            (flags[index] and REQUESTED_PERMISSION_NEVER_FOR_LOCATION) != 0
+            hasRequestedPermissionFlag(
+                packageInfo.requestedPermissions,
+                packageInfo.requestedPermissionsFlags,
+                permission,
+                flag,
+            )
         } catch (e: Exception) {
             null
         }
@@ -103,29 +111,8 @@ public object ManifestValidator {
      * Same contract as [isBluetoothScanNeverForLocation]: `null` means "cannot establish"
      * (not declared, arrays absent, lookup failed, or a test environment), never `false`.
      */
-    internal fun isFineLocationOnlyForLocationButton(context: Context): Boolean? {
-        if (context.packageName == "dev.brewkits.grant.test" ||
-            context.javaClass.name.contains("Shadow") ||
-            System.getProperty("robolectric.enabled") == "true"
-        ) {
-            return null
-        }
-
-        return try {
-            val packageInfo = context.packageManager.getPackageInfo(
-                context.packageName,
-                PackageManager.GET_PERMISSIONS,
-            )
-            hasRequestedPermissionFlag(
-                packageInfo.requestedPermissions,
-                packageInfo.requestedPermissionsFlags,
-                FINE_LOCATION_PERMISSION,
-                REQUESTED_PERMISSION_ONLY_FOR_LOCATION_BUTTON,
-            )
-        } catch (e: Exception) {
-            null
-        }
-    }
+    internal fun isFineLocationOnlyForLocationButton(context: Context): Boolean? =
+        requestedPermissionFlag(context, FINE_LOCATION_PERMISSION, REQUESTED_PERMISSION_ONLY_FOR_LOCATION_BUTTON)
 
     /**
      * Pure lookup behind the manifest-flag checks, split out so it can be tested without a
@@ -147,6 +134,20 @@ public object ManifestValidator {
     }
 
     private const val FINE_LOCATION_PERMISSION = "android.permission.ACCESS_FINE_LOCATION"
+
+    /**
+     * Whether a location request should carry the location-button advisory: Android 17+ (the
+     * flag does not exist below), `ACCESS_FINE_LOCATION` among the permissions being requested,
+     * and the flag definitely set (`null`, "cannot tell", never warns).
+     */
+    internal fun shouldWarnFineLocationIsButtonOnly(
+        sdkInt: Int,
+        requestedPermissions: List<String>,
+        onlyForLocationButton: () -> Boolean?,
+    ): Boolean =
+        sdkInt >= 37 &&
+            FINE_LOCATION_PERMISSION in requestedPermissions &&
+            onlyForLocationButton() == true
 
     /**
      * `PackageInfo.REQUESTED_PERMISSION_ONLY_FOR_LOCATION_BUTTON` (API 37), as a literal because
