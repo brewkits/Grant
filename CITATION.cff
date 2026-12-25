@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "Grant"
+abstract: "Type-safe, ViewModel-first permissions for Kotlin Multiplatform (Android, iOS & Web/Wasm). No Activity/Fragment needed, process-death safe, iOS Info.plist crash guard, opt-in iOS framework isolation (zero phantom plist keys) & Compose M3 dialogs."
+authors:
+  - family-names: "Nguyen"
+    given-names: "Tuan Viet"
+    orcid: "https://orcid.org/0009-0009-7570-8672"
+    affiliation: "BrewKits"
+license: Apache-2.0
+repository-code: "https://github.com/brewkits/Grant"
+url: "https://brewkits.dev/libraries"
+keywords:
+  - android
+  - app-tracking-transparency
+  - bluetooth
+  - camera
+  - clean-architecture
+  - compose-multiplatform
+  - compose-multiplatform-permission
+  - coroutines
