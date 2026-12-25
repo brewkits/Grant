@@ -8,6 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added (Android)
+
+- One-time warning on Android 17+ when `ACCESS_FINE_LOCATION` is declared with
+  `android:usesPermissionFlags="onlyForLocationButton"`: the permission dialog can then grant
+  approximate location only, so `request(LOCATION)` reports `PARTIAL_GRANTED` at best, and
+  precise location comes from the system location button. Status mapping is unchanged.
+
+### Docs
+
+- Android 17 location button: when to use it, the manifest declaration Google Play asks for,
+  and how it sits next to `AppGrant.LOCATION`.
+- Android 18: `ACCESS_MEDIA_LOCATION` no longer governs Photo Picker location for apps
+  targeting API 38; use `MediaStore.EXTRA_REQUEST_LOCATION_METADATA_ACCESS`.
+
 ## [3.0.1] - 2026-12-25
 
 Patch release: an Android settings fix, release tooling fixes, and docs. No public API change.
