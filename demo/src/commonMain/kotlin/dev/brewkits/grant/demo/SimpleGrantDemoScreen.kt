@@ -53,6 +53,8 @@ fun SimpleGrantDemoScreen(
     GrantDialog(handler = viewModel.motionGrant)
     GrantDialog(handler = viewModel.calendarGrant)
     GrantDialog(handler = viewModel.localNetworkGrant)
+    GrantDialog(handler = viewModel.exactAlarmGrant)
+    GrantDialog(handler = viewModel.fullScreenIntentGrant)
 
     Scaffold(
         snackbarHost = {
@@ -311,6 +313,26 @@ fun SimpleGrantDemoScreen(
             icon = "🏠",
             grant = AppGrant.LOCAL_NETWORK,
             handler = viewModel.localNetworkGrant,
+            onSuccess = ::showSuccess
+        )
+
+        // Exact alarms (Android 12+ special app access; GRANTED without asking on iOS)
+        GrantCard(
+            title = "Exact Alarms",
+            description = "Opens Alarms & reminders, where the toggle is (Android 12+)",
+            icon = "⏰",
+            grant = AppGrant.SCHEDULE_EXACT_ALARM,
+            handler = viewModel.exactAlarmGrant,
+            onSuccess = ::showSuccess
+        )
+
+        // Full-screen intents (Android 14+ special app access; GRANTED without asking on iOS)
+        GrantCard(
+            title = "Full-Screen Notifications",
+            description = "Call/alarm screens over the lock screen (Android 14+)",
+            icon = "📲",
+            grant = AppGrant.USE_FULL_SCREEN_INTENT,
+            handler = viewModel.fullScreenIntentGrant,
             onSuccess = ::showSuccess
         )
 

@@ -6,6 +6,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+## [3.0.1] - Unreleased
+
+Patch release: an Android settings fix, release tooling fixes, and docs. No public API change.
+
+### Changed (Android)
+
+- `openSettings(grant)` opens the screen that holds the grant's toggle: "Alarms & reminders" for
+  `SCHEDULE_EXACT_ALARM` (API 31+), "Full screen notifications" for `USE_FULL_SCREEN_INTENT`
+  (API 34+) and the app's notification settings for `NOTIFICATION`. It used to open the
+  app-details page, where none of these toggles are. `GrantHandler`'s settings guide uses this
+  call, so its "Open Settings" button now lands on the right screen. Other grants still open app
+  details, and app details is the fallback if a screen cannot be started.
+
+### Build and release
+
+- `release.yml` marks a tag with a SemVer hyphen (`v3.1.0-rc1`) as a GitHub pre-release instead of
+  always `prerelease: false`.
+- `create-grant-maven-bundle-auto.sh` prints gpg's own error (for example a stale keyring lock)
+  instead of always "No GPG key found".
+
+### Docs and demo
+
+- ROADMAP and CHANGELOG brought in line with 3.0.0; 2.7.0-alpha01 got its own CHANGELOG section.
+- The demo app has Exact Alarm and Full-Screen Intent cards, so the settings guide for special
+  app access can be tried on a device.
+
 ## [3.0.0] - 2026-11-15
 
 3.0.0 absorbs the Desktop preview that was planned as 2.7.0-alpha01 (its entries follow the
@@ -58,7 +86,10 @@ breaking change below). See the [Migration Guide](docs/MIGRATION_GUIDE.md#upgrad
 - Interactive consent/privacy-toggle and distribution validation remain separate release gates.
 - Intel macOS, Windows ARM64 JVM and Linux native permission handlers are not included.
 
-## [Unreleased]
+## [2.7.0-alpha01] - 2026-11-08 (pre-release)
+
+Everything in this section also ships in 3.0.0. It was listed as "Unreleased" until now,
+although the 2.7.0-alpha01 pre-release and 3.0.0 both carry it.
 
 ### ✨ Added
 
