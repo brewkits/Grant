@@ -13,7 +13,7 @@ plugins {
 subprojects {
     configurations.all {
         resolutionStrategy {
-            force("org.jetbrains.kotlinx:kotlinx-datetime:0.8.0")
+            force("org.jetbrains.kotlinx:kotlinx-datetime:0.9.1")
         }
     }
 }
