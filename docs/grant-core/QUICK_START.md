@@ -14,29 +14,8 @@ Build and run the demo app:
 ./gradlew :demo:installDebug
 
 # Run iOS demo (requires Xcode)
-open demo/iosApp/iosApp.xcodeproj
+open demo/iosApp/GrantDemo/GrantDemo.xcodeproj
 ```
-
----
-
-## What's Working
-
-### Production-Ready Custom Implementation
-
-- **No third-party dependencies** for core grants
-- **Full async support** on iOS (CoreLocation, AVFoundation, etc.)
-- **Complete Android API versioning** (Bluetooth, Location, Notifications)
-- **Multi-grant support** (Location groups on Android 12+)
-- **Lifecycle-safe** on Android
-- **Main thread-safe** on iOS
-- **Transparent Activity** pattern for Android grants
-
-### Clean Architecture
-
-- **Platform-agnostic** ViewModels
-- **Testable** with mockable interfaces
-- **Extensible** - easy to add new grants
-- **Maintainable** - clear separation of concerns
 
 ---
 
@@ -363,7 +342,7 @@ fun GrantDialogHandler(handler: GrantHandler) {
 ./gradlew :demo:linkDebugFrameworkIosSimulatorArm64
 
 # Open Xcode project
-open demo/iosApp/iosApp.xcodeproj
+open demo/iosApp/GrantDemo/GrantDemo.xcodeproj
 
 # Run on simulator, test grants
 ```
@@ -455,7 +434,6 @@ cameraGrant.request(
 1. **Read Architecture Guide**: [ARCHITECTURE.md](ARCHITECTURE.md)
 2. **See All Grants**: [GRANTS.md](GRANTS.md)
 3. **Check Demo App**: [DEMO_GUIDE.md](../demo/DEMO_GUIDE.md)
-4. **iOS Setup**: [QUICK_START_iOS.md](QUICK_START_iOS.md)
 
 ---
 

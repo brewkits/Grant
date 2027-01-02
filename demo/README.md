@@ -4,6 +4,31 @@
 
 This demo provides production-ready examples of permission handling patterns using the Grant library. Learn how to handle **sequential requests**, **parallel requests**, and **complex permission flows** with zero boilerplate.
 
+## Build and run
+
+### Android
+
+```bash
+./gradlew :demo:installDebug
+```
+
+### iOS
+
+Open `demo/iosApp/GrantDemo/GrantDemo.xcodeproj` and run the `GrantDemo` scheme. Its first build
+phase builds and embeds the Kotlin framework, so no Gradle step is needed beforehand.
+
+From the command line, `./run-ios.sh` does the same on a simulator.
+
+### iOS UI tests
+
+`GrantDemoUITests` drives real permission alerts, including turning Precise Location off in the
+Settings app. It is written against an iOS 18 simulator and is not run in CI.
+
+```bash
+xcodebuild test -project demo/iosApp/GrantDemo/GrantDemo.xcodeproj -scheme GrantDemo \
+  -destination 'platform=iOS Simulator,name=<an iOS 18 simulator>' -parallel-testing-enabled NO
+```
+
 ## Overview
 
 The demo illustrates **3 main scenarios** with real-world use cases:
@@ -253,7 +278,7 @@ iOS treats these as sensitive (require Info.plist description):
 
 ```kotlin
 // In your app setup (MainActivity or AppModule)
-val grantManager = get<grantManager>()
+val grantManager = get<GrantManager>()
 val viewModel = GrantDemoViewModel(
     grantManager = grantManager,
     scope = viewModelScope // or rememberCoroutineScope()

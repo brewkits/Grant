@@ -10,7 +10,6 @@ Welcome to Grant's comprehensive documentation!
 - [Quick Start Guide](getting-started/quick-start.md) - Get running in 5 minutes
 - [Installation](getting-started/installation.md) - Modules, versions and platform setup
 - [Usage Guide](usage.md) - Handlers, groups, events and service checks
-- [Quick Start (iOS)](grant-core/QUICK_START_iOS.md) - iOS-specific setup
 - [iOS Setup in Android Studio](ios/IOS_SETUP_ANDROID_STUDIO.md) - Complete iOS setup guide
 
 ### 📖 Guides
