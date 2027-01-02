@@ -25,7 +25,7 @@ import kotlin.test.assertTrue
  * PlatformGrantDelegate (integration), so they cover both the dispatch logic and
  * the handler lookup path.
  *
- * CLAUDE.md requirement: every request() path through PlatformGrantDelegate must
+ * CONTRIBUTING.md requirement: every request() path through PlatformGrantDelegate must
  * have a withTimeout-wrapped test. The NotRegisteredHandler path is tested here.
  */
 class ModuleSplitRegistryTest {

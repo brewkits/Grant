@@ -15,7 +15,7 @@ Grant follows semantic versioning.
 The public API surface is not a matter of opinion: every published module commits an ABI
 dump under `<module>/api/`, and CI fails on any undeclared change to it. A release cannot be
 bundled with an unreviewed API change — `create-grant-maven-bundle-auto.sh` runs the same
-check. See `CLAUDE.md` for the workflow.
+check. See `CONTRIBUTING.md` for the workflow.
 
 ## Supported versions
 
@@ -41,10 +41,10 @@ devices, so it is treated as a breaking change, not housekeeping.
 behaviour is understood and tested — not on the day the beta drops. Grant's value is in the
 edge cases, and shipping an untested guess about a new OS would work against that.
 
-## Desktop preview (in development)
+## Desktop preview
 
 The Desktop preview in `3.0.0` (which absorbs the planned 2.7.0) targets **macOS Apple Silicon, camera and microphone**.
-It is not a stable Desktop support commitment and has not been uploaded to Central.
+It is published to Maven Central, and is not a stable Desktop support commitment.
 Windows x64 adds device-class privacy checks and Settings navigation, not native permission
 requests. Intel macOS, Windows ARM64 JVM and Linux native permission handlers are not included.
 See the [Linux roadmap](docs/LINUX_ROADMAP.md).

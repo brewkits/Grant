@@ -283,7 +283,7 @@ Some permissions behave differently in simulator:
 | Bluetooth | iOS 13.0+ | `NSBluetoothAlwaysUsageDescription` |
 | Motion | iOS 7.0+ | Standard |
 
-Grant supports **iOS 13.0+**, so all keys are compatible.
+Grant supports **iOS 15.0+**, so all keys are compatible.
 
 ---
 

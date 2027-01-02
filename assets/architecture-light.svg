@@ -1,0 +1,65 @@
+<svg width="960" height="500" viewBox="0 0 960 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="1" y="1" width="958" height="498" rx="18" fill="#FFFFFF" stroke="#BFE3E8" stroke-width="1.5"/>
+<text x="32" y="34" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1">ARCHITECTURE · SHARED API, PLATFORM DELEGATES, OPT-IN MODULES</text>
+<rect x="32" y="52" width="288" height="74" rx="10" fill="#F0F9FA" stroke="#C6E6EA" stroke-width="1"/>
+<text x="46" y="74" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" >Your ViewModel</text>
+<text x="46" y="94" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >holds a GrantHandler,</text>
+<text x="46" y="111" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >renders its StateFlow</text>
+<rect x="336" y="52" width="288" height="74" rx="10" fill="#F0F9FA" stroke="#C6E6EA" stroke-width="1"/>
+<text x="350" y="74" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" >grant-compose</text>
+<text x="350" y="94" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >GrantDialog, GrantGroupDialog</text>
+<text x="350" y="111" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >(optional, Material 3)</text>
+<rect x="640" y="52" width="288" height="74" rx="10" fill="#F0F9FA" stroke="#C6E6EA" stroke-width="1"/>
+<text x="654" y="74" fill="#0F766E" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" >grant-testing</text>
+<text x="654" y="94" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >FakeGrantManager, FakeServiceManager</text>
+<text x="654" y="111" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >(for your tests)</text>
+<path d="M176 126 V156" stroke="#0369A1" stroke-width="1.8"/><path d="M171 150 L176 156 L181 150" stroke="#0369A1" stroke-width="1.8" fill="none"/>
+<path d="M480 126 V156" stroke="#0369A1" stroke-width="1.8"/><path d="M475 150 L480 156 L485 150" stroke="#0369A1" stroke-width="1.8" fill="none"/>
+<path d="M784 126 V156" stroke="#0369A1" stroke-width="1.8"/><path d="M779 150 L784 156 L789 150" stroke="#0369A1" stroke-width="1.8" fill="none"/>
+<rect x="32" y="160" width="896" height="74" rx="10" fill="#F0F9FA" stroke="#C6E6EA" stroke-width="1"/>
+<text x="46" y="182" fill="#0369A1" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" >grant-core · commonMain</text>
+<text x="46" y="202" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >GrantManager  ·  GrantHandler  ·  GrantGroupHandler  ·  GrantAndServiceChecker  ·  AppGrant / RawPermission</text>
+<path d="M139 234 V266" stroke="#0369A1" stroke-width="1.8"/><path d="M134 260 L139 266 L144 260" stroke="#0369A1" stroke-width="1.8" fill="none"/>
+<path d="M367 234 V266" stroke="#0369A1" stroke-width="1.8"/><path d="M362 260 L367 266 L372 260" stroke="#0369A1" stroke-width="1.8" fill="none"/>
+<path d="M595 234 V266" stroke="#0369A1" stroke-width="1.8"/><path d="M590 260 L595 266 L600 260" stroke="#0369A1" stroke-width="1.8" fill="none"/>
+<path d="M821 234 V266" stroke="#0369A1" stroke-width="1.8"/><path d="M816 260 L821 266 L826 260" stroke="#0369A1" stroke-width="1.8" fill="none"/>
+<rect x="32" y="270" width="214" height="92" rx="10" fill="#F0F9FA" stroke="#C6E6EA" stroke-width="1"/>
+<text x="46" y="292" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" >Android</text>
+<text x="46" y="312" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >Activity Result API,</text>
+<text x="46" y="329" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >transparent Activity,</text>
+<text x="46" y="346" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >process-death recovery</text>
+<rect x="260" y="270" width="214" height="92" rx="10" fill="#F0F9FA" stroke="#C6E6EA" stroke-width="1"/>
+<text x="274" y="292" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" >iOS</text>
+<text x="274" y="312" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >handler registry,</text>
+<text x="274" y="329" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >Info.plist key check,</text>
+<text x="274" y="346" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >per-permission mutex</text>
+<rect x="488" y="270" width="214" height="92" rx="10" fill="#F0F9FA" stroke="#C6E6EA" stroke-width="1"/>
+<text x="502" y="292" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" >Browser (js, wasmJs)</text>
+<text x="502" y="312" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >Permissions, media,</text>
+<text x="502" y="329" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >geolocation and</text>
+<text x="502" y="346" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >notification APIs</text>
+<rect x="716" y="270" width="212" height="92" rx="10" fill="#F0F9FA" stroke="#C6E6EA" stroke-width="1"/>
+<text x="730" y="292" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="12" font-weight="700" text-anchor="start" >JVM / Desktop</text>
+<text x="730" y="312" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >preview: grant-desktop</text>
+<text x="730" y="329" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" >(macOS, Windows)</text>
+<text x="730" y="346" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="400" text-anchor="start" ></text>
+<text x="32" y="394" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="11" font-weight="700" text-anchor="start" letter-spacing="0.6">OPT-IN MODULES · an iOS framework is linked only when you add its module</text>
+<rect x="32" y="408" width="172" height="32" rx="8" fill="#E6F6F5" stroke="#C6E6EA" stroke-width="1"/>
+<text x="118" y="428" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" >grant-location</text>
+<rect x="212" y="408" width="172" height="32" rx="8" fill="#E6F6F5" stroke="#C6E6EA" stroke-width="1"/>
+<text x="298" y="428" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" >grant-gallery</text>
+<rect x="392" y="408" width="172" height="32" rx="8" fill="#E6F6F5" stroke="#C6E6EA" stroke-width="1"/>
+<text x="478" y="428" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" >grant-camera</text>
+<rect x="572" y="408" width="172" height="32" rx="8" fill="#E6F6F5" stroke="#C6E6EA" stroke-width="1"/>
+<text x="658" y="428" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" >grant-contacts</text>
+<rect x="752" y="408" width="172" height="32" rx="8" fill="#E6F6F5" stroke="#C6E6EA" stroke-width="1"/>
+<text x="838" y="428" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" >grant-calendar</text>
+<rect x="32" y="448" width="172" height="32" rx="8" fill="#E6F6F5" stroke="#C6E6EA" stroke-width="1"/>
+<text x="118" y="468" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" >grant-motion</text>
+<rect x="212" y="448" width="172" height="32" rx="8" fill="#E6F6F5" stroke="#C6E6EA" stroke-width="1"/>
+<text x="298" y="468" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" >grant-bluetooth</text>
+<rect x="392" y="448" width="172" height="32" rx="8" fill="#E6F6F5" stroke="#C6E6EA" stroke-width="1"/>
+<text x="478" y="468" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" >grant-location-always</text>
+<rect x="572" y="448" width="172" height="32" rx="8" fill="#E6F6F5" stroke="#C6E6EA" stroke-width="1"/>
+<text x="658" y="468" fill="#0F172A" font-family="'JetBrains Mono', 'SF Mono', Menlo, monospace" font-size="11" font-weight="600" text-anchor="middle" >grant-tracking</text>
+</svg>

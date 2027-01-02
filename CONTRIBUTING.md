@@ -6,7 +6,7 @@ Thank you for your interest in contributing to Grant! We welcome contributions f
 
 ### Prerequisites
 
-- **Kotlin**: Version 2.4.0 (pinned in `gradle/libs.versions.toml` — the Gradle wrapper brings its
+- **Kotlin**: Version 2.4.10 (pinned in `gradle/libs.versions.toml` — the Gradle wrapper brings its
   own, you don't need it installed separately)
 - **Android Studio**: Latest stable version (for Android development)
 - **Xcode**: Latest stable version (for iOS development; required for the iOS test targets and
@@ -146,6 +146,7 @@ Feature suggestions are welcome! Please:
 - Update README.md if adding new features
 - Add KDoc comments for public APIs
 - Update relevant documentation in `docs/` folder
+- Preview the site with `cd website && npm ci && npm run docs:dev`
 - Include code examples where appropriate
 
 ## 🏗️ Project Structure
@@ -154,6 +155,8 @@ Feature suggestions are welcome! Please:
 Grant/
 ├── grant-core/          # Core permission management
 ├── grant-compose/       # Compose UI integration
+├── grant-*/             # Opt-in permission, testing, DI and desktop modules
+├── website/             # Documentation site (VitePress)
 ├── demo/                # Demo application
 ├── docs/                # Documentation
 └── README.md            # Main documentation
@@ -165,6 +168,51 @@ Grant/
 2. Maintainers will review your PR
 3. Address feedback promptly
 4. Once approved, maintainers will merge
+
+## 🧭 Project Rules
+
+### iOS framework isolation
+
+`PlatformGrantDelegate` and `PlatformServiceDelegate` never reference a framework-backed handler
+directly. They go through `IosPermissionHandlerRegistry` and `IosServiceRegistry`, so that a
+framework is linked only when its module is added. `scripts/check-ios-linkage.sh` checks this.
+
+### Locking rules
+
+Kotlin's `Mutex` is not reentrant, and a mistake here is a silent deadlock.
+
+1. Never call a public method from inside `withLock { }` if that method takes the same lock.
+2. A function that must be called while the lock is held is named `*Internal()`.
+3. In a review of locking code, follow every call inside `withLock { }`.
+4. A new lock in `PlatformGrantDelegate` comes with a `withTimeout`-wrapped test of the full
+   `request()` path.
+
+Also: release a process-wide guard only from the request that owns it (`compareAndSet`), do not
+return silently from a branch of a request path that "cannot happen", and re-throw
+`CancellationException` before catching `Exception` around a suspend call.
+
+### Tests
+
+- Every method of `PlatformGrantDelegate`, `request()` included, has at least one test that calls
+  the real delegate, not a fake. On iOS it is wrapped in `withTimeout`.
+- `grant-core/src/commonTest` is organised as `integration/`, `performance/`, `regression/`,
+  `security/` and `system/`, with unit tests at the root.
+- Reuse the fakes in `grant-testing` instead of writing new ones.
+
+### Public API surface
+
+All Kotlin modules use explicit-API mode and commit ABI dumps under `<module>/api/`. After an
+intentional API change, run `./gradlew updateKotlinAbi` and commit the dumps in the same pull
+request. `checkKotlinAbi` runs on macOS, because the Apple targets cannot be compiled on Linux.
+
+`iosX64` tests are compiled but never run: CI and current Macs are Apple Silicon.
+
+### Publishing
+
+Maintainers update `VERSION` in `create-grant-maven-bundle-auto.sh` and the `version` of every
+published module, keep the script's `MODULES` array in step with `settings.gradle.kts`, run the
+script, and upload the bundle to [Maven Central](https://central.sonatype.com/). All modules are
+released with the same version.
 
 ## 📄 License
 

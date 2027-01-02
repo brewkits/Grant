@@ -11,7 +11,7 @@
 //   }
 //
 // Updating one version (this file's) instead of N call sites is also what prevents the
-// mixed-version failure mode CLAUDE.md already warns about for AppGrant ordinals: "mix
+// mixed-version failure mode CONTRIBUTING.md already warns about for AppGrant ordinals: "mix
 // modules compiled against different Grant versions" is exactly the case a BOM exists to rule
 // out for consumers who use it.
 plugins {

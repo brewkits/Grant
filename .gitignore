@@ -62,12 +62,21 @@ test_output.txt
 # IDE & Tooling
 .idea/
 .vscode/
-.claude/
 .kotlin/
 .run-ios-from-studio.sh
 run-ios-from-studio.sh
 run-ios.sh
 *.iml
+
+# Documentation website (VitePress): generated content
+website/node_modules/
+website/src/guide/
+website/src/changelog.md
+website/src/roadmap.md
+website/src/support.md
+website/src/public/
+website/src/.vitepress/dist/
+website/src/.vitepress/cache/
 
 # Maven & Build Artifacts
 maven-central-artifacts/
@@ -88,11 +97,6 @@ SUMMARY_UPDATES.md
 REDDIT_POST.md
 create-maven-bundle*.sh
 create-grant-maven-bundle*.sh
-
-.claude
-CLAUDE.md
-GEMINI.md
-
 
 # Local debug artifacts
 jstack.txt

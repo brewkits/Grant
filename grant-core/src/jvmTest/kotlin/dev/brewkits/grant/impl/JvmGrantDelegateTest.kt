@@ -12,7 +12,7 @@ import kotlin.test.assertEquals
 
 /**
  * Calls through the **real** [PlatformGrantDelegate] — not a fake — mirroring the rule
- * CLAUDE.md already holds iOS and web to: every method on the platform delegate needs at
+ * CONTRIBUTING.md already holds iOS and web to: every method on the platform delegate needs at
  * least one test that exercises the real implementation.
  *
  * `grant-core`'s own `jvmMain` never links a macOS/Windows framework, so what's actually under

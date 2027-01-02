@@ -1,21 +1,30 @@
-name: API Docs
+name: Documentation Site
 
 on:
   push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'website/**'
+      - 'assets/**'
+      - 'CHANGELOG.md'
+      - 'ROADMAP.md'
+      - 'SUPPORT.md'
+      - '*/src/commonMain/**'
+      - '.github/workflows/docs.yml'
     tags:
       - 'v*'
   workflow_dispatch:
 
-# Allow one concurrent deployment; a newer tag supersedes an in-flight run.
+# Allow one concurrent deployment; a newer run supersedes an in-flight one.
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
   publish:
-    # macOS: the aggregated publication includes the Apple targets of all 10 Kotlin modules
-    # (grant-bom is a pure Maven BOM with no Kotlin/Dokka involvement), and Kotlin/Native
-    # cannot cross-compile those targets on Linux.
+    # macOS: the aggregated API reference includes the Apple targets, which Kotlin/Native
+    # cannot cross-compile on Linux.
     runs-on: macos-latest
 
     permissions:
@@ -51,13 +60,24 @@ jobs:
       - name: Generate aggregated API reference
         run: ./gradlew dokkaGenerate
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build documentation site
+        working-directory: website
+        run: |
+          npm ci --no-audit --no-fund
+          npm run docs:build
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: build/dokka/html
+          path: website/src/.vitepress/dist
 
       - name: Deploy to GitHub Pages
         id: deployment
