@@ -44,9 +44,9 @@ export default defineConfig({
     nav: [
       { text: 'Guide', link: '/guide/getting-started/quick-start', activeMatch: '^/guide/' },
       { text: 'Permissions', link: '/guide/permissions' },
-      { text: 'API', link: '/api/index.html', target: '_self' },
+      { text: 'API (Dokka)', link: '/api/index.html', target: '_self' },
       {
-        text: 'Releases',
+        text: 'v3.0.2',
         items: [
           { text: 'Changelog', link: '/changelog' },
           { text: 'Migration Guide', link: '/guide/MIGRATION_GUIDE' },
@@ -55,7 +55,7 @@ export default defineConfig({
           { text: 'Maven Central', link: 'https://central.sonatype.com/artifact/dev.brewkits/grant-core' },
         ],
       },
-      { text: 'BrewKits', link: 'https://brewkits.dev/libraries/grant' },
+      { text: 'BrewKits ↗', link: 'https://brewkits.dev/libraries/grant' },
     ],
 
     sidebar: [
@@ -73,6 +73,7 @@ export default defineConfig({
         items: [
           { text: 'Supported Permissions', link: '/guide/permissions' },
           { text: 'Permission Mapping', link: '/guide/grant-core/GRANTS' },
+          { text: 'KDoc Reference (Dokka)', link: '/api/index.html', target: '_self' },
           { text: 'Service Checking', link: '/guide/grant-core/SERVICES' },
           { text: 'Architecture', link: '/guide/grant-core/ARCHITECTURE' },
           { text: 'GrantStore', link: '/guide/architecture/grant-store' },
@@ -114,6 +115,16 @@ export default defineConfig({
           { text: 'Testing', link: '/guide/TESTING' },
           { text: 'Quality and Supply Chain', link: '/guide/quality' },
           { text: 'All Documents', link: '/guide/' },
+        ],
+      },
+      {
+        text: 'Releases & Upgrades',
+        collapsed: true,
+        items: [
+          { text: 'Changelog', link: '/changelog' },
+          { text: 'Migration Guide', link: '/guide/MIGRATION_GUIDE' },
+          { text: 'Roadmap', link: '/roadmap' },
+          { text: 'Support Policy', link: '/support' },
         ],
       },
     ],
