@@ -14,7 +14,7 @@ before adding Android/iOS-only modules to `commonMain`.
 
 ## Prerequisites
 
-- **Kotlin**: 2.1.0 or higher (the library itself is built with Kotlin 2.4.0; consumers on any Kotlin 2.x line can use it)
+- **Kotlin**: 2.4.x (see the [support policy](../../SUPPORT.md))
 - **Compose Multiplatform**: 1.6.0 or higher (only if you use `grant-compose`; Android/iOS only — not published for `js`/`wasmJs`)
 - **Android**: minSdk 26 (Android 8.0)
 - **iOS**: iOS 15.0 or higher

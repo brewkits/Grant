@@ -122,7 +122,7 @@ macOS location/contacts/calendar handlers, Intel macOS, Windows ARM64 JVM, Linux
   every reader to wonder about.
 
 **4a. `AppGrant.STORAGE` partial-access misclassification** ✅ *fixed*
-- [x] Found during this session's pre-publish doc audit: `STORAGE`'s KDoc wrongly claimed iOS
+- [x] Found during the pre-publish doc audit: `STORAGE`'s KDoc wrongly claimed iOS
   treats it as a no-op always-`GRANTED` value — it actually shares `GALLERY`'s photo-library
   handler (real `NSPhotoLibraryUsageDescription` dialog). Chasing that doc error down to the
   Android side surfaced a real bug: `isGalleryRead()` (which routes a "Select photos"-only grant
@@ -460,8 +460,8 @@ from `create-grant-maven-bundle-auto.sh`'s `MODULES` array, so nothing about it 
   `macos-15-intel` — which is itself the *last* one, retiring with the rest of Intel-Mac hosted
   runners in Fall 2027. Closing this means adding that job before then; after, `iosX64` test
   execution isn't available from GitHub-hosted runners at all — the same pressure that already
-  made `grant-compose` drop the `iosX64` target outright in 2.3.0. See `CONTRIBUTING.md`'s API Surface
-  Stability section for the full note.
+  made `grant-compose` drop the `iosX64` target outright in 2.3.0. See the Public API surface section of
+  `CONTRIBUTING.md` for the full note.
 
 ## ✅ Released
 
