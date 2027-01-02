@@ -18,6 +18,41 @@
 
 ## 🛠️ In Progress / Upcoming
 
+### v3.1.0 — proposed plan
+
+*Draft. A minor release: dependency updates, clearer failure behaviour and closing verification
+gaps. No issue is open against the library at the time of writing, so nothing here answers a
+user report. Details of the carried items are under **Outstanding after 3.0.0** below.*
+
+**1. Toolchain and dependencies (first, so the rest is built on them)**
+- [ ] Kotlin 2.4.10 → 2.4.21 and Kover 0.9.11 (#102).
+- [ ] Review the Kotlin tooling group update (#114).
+- [ ] Compose Multiplatform 1.11.1 → 1.13.0 (#86). Check what it requires of `compileSdk` and of the
+  `grant-compose` targets before merging; it can move to a later release on its own.
+- [ ] Update the GitHub Actions that still target Node.js 20.
+
+**2. Failure behaviour (each needs a decision before code)**
+- [ ] Align the error contract: `GrantHandler.request(onGranted)` swallows exceptions and drops a
+  duplicate call, while `requestSuspend` throws or returns `BUSY`. Prefer an additive change, so
+  that existing callers keep their behaviour.
+- [ ] `GrantLogger`: decide between an error-level default and a one-time notice.
+- [ ] `GrantAndServiceChecker`: decide how to treat a service that cannot be read (iOS Wi-Fi).
+
+**3. Verification that needs no special hardware or certificate**
+- [ ] XCUITest for iOS Precise-Location-off ⇒ `PARTIAL_GRANTED`.
+- [ ] Android API 26–32 notification flow, on an emulator.
+- [ ] Find the cause of the three `@Ignore`d `GrantRequestActivityTest` cases.
+- [ ] Run `iosX64` tests on a `macos-15-intel` job while those runners exist.
+- [ ] Clear the two open CodeQL alerts (`java/constant-comparison` in the foreground signal tests).
+
+**Release criteria**
+- All tests and `checkKotlinAbi` pass; the dumps are committed with any API change.
+- `CHANGELOG.md`, `docs/MIGRATION_GUIDE.md` (if behaviour changes) and the version numbers in the
+  docs are updated.
+
+**Not in 3.1.0**: Group UX priming (waits for a real consumer), new permission modules, Health
+Connect/HealthKit, Linux and further desktop handlers, and the items marked **(owner)**.
+
 ### Outstanding after 3.0.0
 
 *First recorded on 2026-11-08 after the 2.7.0-alpha01 audit (PR #90, closed without merging),
