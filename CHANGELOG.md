@@ -241,7 +241,7 @@ old value needs a look.
 ### 📝 Notes
 
 - Whole family bumps to 2.6.0 together (this project releases in lock-step) per `SUPPORT.md`'s
-  "new permission, new API → minor" policy — see `CLAUDE.md`'s Publishing section.
+  "new permission, new API → minor" policy — see `CONTRIBUTING.md`'s Publishing section.
 
 ## [2.5.0] - 2026-09-05
 

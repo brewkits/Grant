@@ -15,7 +15,7 @@ import kotlin.test.assertTrue
  * `PHAccessLevelAddOnly` and `NSPhotoLibraryAddUsageDescription`. Since 3.0.0 that handler is
  * registered by [GrantGallery.initialize]; without it these calls throw in a debug binary.
  *
- * Per the CLAUDE.md rule, every path through the real delegate gets a `withTimeout`-wrapped
+ * Per the CONTRIBUTING.md rule, every path through the real delegate gets a `withTimeout`-wrapped
  * test so a silent deadlock surfaces as a failing test rather than a hang. The handler is
  * reached through the real delegate here, not a fake.
  *

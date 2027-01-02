@@ -18,7 +18,7 @@ import kotlin.test.assertNotEquals
  * iOS tests for grant-location.
  *
  * Calls go through the REAL [PlatformGrantDelegate] after [GrantLocation.initialize], each wrapped in
- * `withTimeout` (CLAUDE.md rule 4), so a silent deadlock becomes a failing test.
+ * `withTimeout` (CONTRIBUTING.md, locking rule 4), so a silent deadlock becomes a failing test.
  *
  * They also prove registration. If the module's handler were not registered, these grants
  * would throw `AssertionError` in this debug test binary (grant-core's fail-fast for modules

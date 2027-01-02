@@ -75,7 +75,7 @@ jobs:
       # never actually executed anywhere in this project — only its klib compiles (checkKotlinAbi
       # below covers that). GitHub's last hosted x86 Mac image, `macos-15-intel`, could close this
       # gap but is itself scheduled to retire in Fall 2027 and isn't used by any job here yet; see
-      # CLAUDE.md for the full note before adding one.
+      # CONTRIBUTING.md for the full note before adding one.
       - name: Run iOS Tests
         run: >-
           ./gradlew

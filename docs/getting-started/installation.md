@@ -14,10 +14,10 @@ before adding Android/iOS-only modules to `commonMain`.
 
 ## Prerequisites
 
-- **Kotlin**: 2.1.0 or higher (the library itself is built with Kotlin 2.4.0; consumers on any Kotlin 2.x line can use it)
+- **Kotlin**: 2.4.x (see the [support policy](../../SUPPORT.md))
 - **Compose Multiplatform**: 1.6.0 or higher (only if you use `grant-compose`; Android/iOS only — not published for `js`/`wasmJs`)
 - **Android**: minSdk 26 (Android 8.0)
-- **iOS**: iOS 13.0 or higher
+- **iOS**: iOS 15.0 or higher
 - **Browser**: a `js` or `wasmJs` target with `navigator.permissions` (`grant-core` only)
 - **JVM target**: 17
 
@@ -69,6 +69,19 @@ kotlin {
             implementation("dev.brewkits:grant-tracking:3.0.2")        // Optional: App Tracking Transparency (iOS ATTrackingManager)
         }
     }
+}
+```
+
+### One version with the BOM
+
+`grant-bom` pins all Grant modules to the same version, so the other lines need none. Mixing
+versions is unsafe, because `AppGrant` ordinals are inlined at compile time.
+
+```kotlin
+commonMain.dependencies {
+    implementation(platform("dev.brewkits:grant-bom:3.0.2"))
+    implementation("dev.brewkits:grant-core")
+    implementation("dev.brewkits:grant-camera")
 }
 ```
 

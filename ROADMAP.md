@@ -80,7 +80,7 @@ macOS location/contacts/calendar handlers, Intel macOS, Windows ARM64 JVM, Linux
   permanent-denial state exists for special app access.
 - [x] **iOS**: no-op `GRANTED` — no separate authorization exists beyond `NOTIFICATION`.
 - [x] Tests: `FullScreenIntentRequestTest` (Robolectric, mirrors `ExactAlarmRequestTest`) and two
-  new cases in `IosGrantDelegateTest` per CLAUDE.md's "every `PlatformGrantDelegate` method needs
+  new cases in `IosGrantDelegateTest` per CONTRIBUTING.md's "every `PlatformGrantDelegate` method needs
   a real-delegate, `withTimeout`-wrapped test" rule. ABI dumps regenerated (`AppGrant` now covers
   24 permissions).
 
@@ -122,7 +122,7 @@ macOS location/contacts/calendar handlers, Intel macOS, Windows ARM64 JVM, Linux
   every reader to wonder about.
 
 **4a. `AppGrant.STORAGE` partial-access misclassification** ✅ *fixed*
-- [x] Found during this session's pre-publish doc audit: `STORAGE`'s KDoc wrongly claimed iOS
+- [x] Found during the pre-publish doc audit: `STORAGE`'s KDoc wrongly claimed iOS
   treats it as a no-op always-`GRANTED` value — it actually shares `GALLERY`'s photo-library
   handler (real `NSPhotoLibraryUsageDescription` dialog). Chasing that doc error down to the
   Android side surfaced a real bug: `isGalleryRead()` (which routes a "Select photos"-only grant
@@ -198,7 +198,7 @@ just unit tests.
   failures). Corrected, with a cross-reference distinguishing the two.
 
 **4. `grant-core` was missing two of its own documented test categories** ✅ *fixed*
-- [x] CLAUDE.md's test taxonomy (`integration/ performance/ regression/ security/ system/
+- [x] CONTRIBUTING.md's test taxonomy (`integration/ performance/ regression/ security/ system/
   stress/`) is fully present in every opt-in module (`grant-contacts`, `grant-calendar`,
   `grant-motion`, `grant-bluetooth`, `grant-location-always`) — but `grant-core`, the module
   the convention exists for, had no `performance/` or `system/` folder at all.
@@ -317,7 +317,7 @@ preview in 2.7.0-alpha01 and 3.0.0 (see Tier 2.5 below).
 - [x] All logic lives in **`webMain`**, the shared source set the KMP default hierarchy template provides for `js`+`wasmJs` since Kotlin 2.2.20 (project is on 2.4.0). `BrowserApis.kt`'s bindings are `dynamic`-free — every `external interface` extends `JsAny` (required on `wasmJs`, a harmless no-op marker on classic `js`) — which is what makes one binding file, and one delegate implementation, cover both targets instead of two copies drifting apart. Confirmed empirically (not assumed from docs): a probe `external interface : JsAny` with a `String` property compiled cleanly on both `compileKotlinJs` and `compileKotlinWasmJs` before the full rewrite.
 - [x] Only **four** `AppGrant` values have a real browser equivalent: `CAMERA`, `MICROPHONE`, `LOCATION`, `NOTIFICATION`. Every other value resolves to `GrantStatus.DENIED_ALWAYS` with a logged reason — never a fabricated `GRANTED`, the same discipline `hasInfoPlistKey()` already holds iOS to.
 - [x] `turbine` bumped `1.0.0 → 1.1.0` — the pinned version had no `wasmJs` published artifact; `1.1.0` was the first that did. `koin-test` and `kotest-assertions-core` already published `wasmJs` variants at the versions already in use, no bump needed there.
-- [x] **358/358 tests pass on both targets**, in real headless Chrome (`jsBrowserTest` **and** `wasmJsBrowserTest`), including 9 tests in `WebGrantDelegateTest` that call through the real `PlatformGrantDelegate` — not a fake — mirroring the rule CLAUDE.md already holds `IosGrantDelegateTest` to.
+- [x] **358/358 tests pass on both targets**, in real headless Chrome (`jsBrowserTest` **and** `wasmJsBrowserTest`), including 9 tests in `WebGrantDelegateTest` that call through the real `PlatformGrantDelegate` — not a fake — mirroring the rule CONTRIBUTING.md already holds `IosGrantDelegateTest` to.
 - [x] ABI dump regenerated: `js` and `wasmJs` share one `// Targets: [iosArm64, iosSimulatorArm64, iosX64, js, wasmJs]` block (identical public surface across both, as expected from 100%-shared `webMain` code) — confirmed the iOS-only declarations did **not** disappear, just moved to their own `// Targets: [ios]` sub-blocks, KGP's standard multi-target dump layout.
 - [x] Full multi-module build (`./gradlew build allTests checkKotlinAbi`, root — not just `:grant-core`) verified green both before and after adding `wasmJs`, confirming `grant-compose`/`grant-core-koin`/the five iOS opt-in modules are unaffected.
 - **Caught in review before landing, not after**: a draft of this tier shipped `js`-only while the branch/plan were labeled "JS/Wasm" — the same overclaim-by-naming this expansion exists to avoid in competitors. Corrected by actually adding `wasmJs` rather than renaming the claim down.
@@ -460,8 +460,8 @@ from `create-grant-maven-bundle-auto.sh`'s `MODULES` array, so nothing about it 
   `macos-15-intel` — which is itself the *last* one, retiring with the rest of Intel-Mac hosted
   runners in Fall 2027. Closing this means adding that job before then; after, `iosX64` test
   execution isn't available from GitHub-hosted runners at all — the same pressure that already
-  made `grant-compose` drop the `iosX64` target outright in 2.3.0. See `CLAUDE.md`'s API Surface
-  Stability section for the full note.
+  made `grant-compose` drop the `iosX64` target outright in 2.3.0. See the Public API surface section of
+  `CONTRIBUTING.md` for the full note.
 
 ## ✅ Released
 

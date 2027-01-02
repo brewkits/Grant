@@ -8,17 +8,21 @@ Welcome to Grant's comprehensive documentation!
 **New to Grant? Start here!**
 
 - [Quick Start Guide](getting-started/quick-start.md) - Get running in 5 minutes
+- [Installation](getting-started/installation.md) - Modules, versions and platform setup
+- [Usage Guide](usage.md) - Handlers, groups, events and service checks
 - [Quick Start (iOS)](grant-core/QUICK_START_iOS.md) - iOS-specific setup
 - [iOS Setup in Android Studio](ios/IOS_SETUP_ANDROID_STUDIO.md) - Complete iOS setup guide
 
 ### 📖 Guides
 **Learn how to use Grant effectively**
 
-- [Permission Types](grant-core/GRANTS.md) - All supported permissions
+- [Supported Permissions](permissions.md) - Matrix per platform
+- [Permission Types](grant-core/GRANTS.md) - How each permission maps to the OS
+- [Quality and Supply Chain](quality.md) - Checks, ABI lock, SBOM
 - [Service Checking](grant-core/SERVICES.md) - GPS, Bluetooth services
 - [Compose Integration](grant-compose/COMPOSE_SUPPORT_RELEASE_NOTES.md) - Compose support
 - [Best Practices](BEST_PRACTICES.md) - Production patterns
-- [Migration Guide](MIGRATION_GUIDE.md) - **NEW in v1.0.1** - Migrate from moko-permissions, Accompanist, or custom implementations
+- [Migration Guide](MIGRATION_GUIDE.md) - Migrate from moko-permissions, Accompanist, or custom implementations
 
 ### 🧪 Recipes
 **Copy-paste solutions for common patterns**
