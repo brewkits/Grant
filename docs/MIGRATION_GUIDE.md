@@ -211,7 +211,7 @@ commonMain.dependencies {
 ```
 
 Entirely optional — every artifact still resolves with an explicit version string too, exactly
-as before. See [Versioning with the BOM](../README.md#versioning-with-the-bom) for why this
+as before. See [Versioning with the BOM](getting-started/installation.md) for why this
 matters more than it looks: `AppGrant`'s enum ordinals are inlined at compile time, so mixing
 module versions in one build is a real (if narrow) risk the BOM rules out mechanically. `grant-
 desktop` is intentionally not in the BOM's constraints — it isn't on Maven Central.

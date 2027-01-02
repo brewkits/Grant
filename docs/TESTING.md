@@ -175,9 +175,9 @@ class FakeGrantManager(
 }
 ```
 
-### CLAUDE.md Mandates for iOS Tests
+### Rules for iOS tests
 
-Per CLAUDE.md, every method on `PlatformGrantDelegate` (including `request()`) must have at least one test in `IosGrantDelegateTest` or `ModuleSplitRegistryTest` wrapped in `withTimeout`. This converts silent deadlocks into detectable test failures.
+Per [CONTRIBUTING.md](../CONTRIBUTING.md), every method on `PlatformGrantDelegate` (including `request()`) must have at least one test in `IosGrantDelegateTest` or `ModuleSplitRegistryTest` wrapped in `withTimeout`. This converts silent deadlocks into detectable test failures.
 
 ---
 

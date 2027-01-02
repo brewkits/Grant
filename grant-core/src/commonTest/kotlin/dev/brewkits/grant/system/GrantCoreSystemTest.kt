@@ -31,7 +31,7 @@ import kotlin.test.assertTrue
  * This directory did not exist before 2026-09; `grant-core` — the module every other module's
  * `system/` folder is modeled on (see grant-contacts, grant-calendar, grant-motion,
  * grant-bluetooth, grant-location-always) — was itself missing one, against the taxonomy
- * CLAUDE.md documents ("system/ — Full end-to-end system tests").
+ * CONTRIBUTING.md documents ("system/ — Full end-to-end system tests").
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class GrantCoreSystemTest {

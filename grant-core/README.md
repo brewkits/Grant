@@ -151,18 +151,18 @@ suspend fun requestCamera() {
 
 | Permission | Android | iOS | Notes |
 |------------|---------|-----|-------|
-| `CAMERA` | ✅ API 23+ | ✅ iOS 13+ | Photo/Video capture |
-| `MICROPHONE` | ✅ API 23+ | ✅ iOS 13+ | Audio recording |
-| `GALLERY` | ✅ API 23+ | ✅ iOS 13+ | Images + Videos |
-| `GALLERY_IMAGES_ONLY` | ✅ API 33+ | ✅ iOS 13+ | Prevents silent denial |
-| `GALLERY_VIDEO_ONLY` | ✅ API 33+ | ✅ iOS 13+ | Prevents silent denial |
-| `LOCATION` | ✅ API 23+ | ✅ iOS 13+ | Foreground location |
-| `LOCATION_ALWAYS` | ✅ API 29+ | ✅ iOS 13+ | Background location |
-| `NOTIFICATION` | ✅ API 33+ | ✅ iOS 13+ | Push notifications |
+| `CAMERA` | ✅ API 23+ | ✅ iOS 15+ | Photo/Video capture |
+| `MICROPHONE` | ✅ API 23+ | ✅ iOS 15+ | Audio recording |
+| `GALLERY` | ✅ API 23+ | ✅ iOS 15+ | Images + Videos |
+| `GALLERY_IMAGES_ONLY` | ✅ API 33+ | ✅ iOS 15+ | Prevents silent denial |
+| `GALLERY_VIDEO_ONLY` | ✅ API 33+ | ✅ iOS 15+ | Prevents silent denial |
+| `LOCATION` | ✅ API 23+ | ✅ iOS 15+ | Foreground location |
+| `LOCATION_ALWAYS` | ✅ API 29+ | ✅ iOS 15+ | Background location |
+| `NOTIFICATION` | ✅ API 33+ | ✅ iOS 15+ | Push notifications |
 | `SCHEDULE_EXACT_ALARM` | ✅ API 31+ | N/A | Exact alarm scheduling |
-| `BLUETOOTH` | ✅ API 31+ | ✅ iOS 13+ | BLE scan/connect |
-| `CONTACTS` | ✅ API 23+ | ✅ iOS 13+ | Read contacts |
-| `MOTION` | ✅ API 29+ | ✅ iOS 13+ | Activity recognition |
+| `BLUETOOTH` | ✅ API 31+ | ✅ iOS 15+ | BLE scan/connect |
+| `CONTACTS` | ✅ API 23+ | ✅ iOS 15+ | Read contacts |
+| `MOTION` | ✅ API 29+ | ✅ iOS 15+ | Activity recognition |
 | `STORAGE` | ✅ API 23+ | N/A | External storage |
 
 ---

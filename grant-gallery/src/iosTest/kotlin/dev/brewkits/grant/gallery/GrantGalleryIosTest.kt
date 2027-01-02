@@ -14,7 +14,7 @@ import kotlin.test.assertTrue
  * iOS tests for grant-gallery. GALLERY_ADD_ONLY has its own suite (IosGalleryAddOnlyTest).
  *
  * Calls go through the REAL [PlatformGrantDelegate] after [GrantGallery.initialize], each wrapped in
- * `withTimeout` (CLAUDE.md rule 4), so a silent deadlock becomes a failing test.
+ * `withTimeout` (CONTRIBUTING.md, locking rule 4), so a silent deadlock becomes a failing test.
  *
  * They also prove registration. If the module's handler were not registered, these grants
  * would throw `AssertionError` in this debug test binary (grant-core's fail-fast for modules

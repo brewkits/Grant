@@ -46,7 +46,7 @@ jobs:
       # consumer downloads — they get the library from Maven Central) — 31 of them landed as
       # noise on the v2.4.0 release before this was caught and cleaned up by hand. The release
       # itself (tag, title, body) is created manually as part of the release process (see
-      # CLAUDE.md's Publishing section); this step's only remaining job is to fill in
+      # CONTRIBUTING.md's Publishing section); this step's only remaining job is to fill in
       # `generate_release_notes` as a fallback if that manual step is ever skipped — it does not
       # overwrite a body that's already there.
       - name: Ensure a GitHub Release exists for this tag
@@ -71,7 +71,7 @@ jobs:
       # Re-enabling this for real automation means deciding to store a private signing key in
       # GitHub Secrets — a deliberate security trade-off for a maintainer to make, not something
       # to wire up implicitly. Until that decision is made, the manual script + a human uploading
-      # to central.sonatype.com is the release path; see CLAUDE.md's Publishing section.
+      # to central.sonatype.com is the release path; see CONTRIBUTING.md's Publishing section.
       # - name: Create Maven Central Bundle
       #   if: startsWith(github.ref, 'refs/tags/')
       #   run: ./create-grant-maven-bundle-auto.sh
