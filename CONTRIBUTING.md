@@ -205,7 +205,8 @@ All Kotlin modules use explicit-API mode and commit ABI dumps under `<module>/ap
 intentional API change, run `./gradlew updateKotlinAbi` and commit the dumps in the same pull
 request. `checkKotlinAbi` runs on macOS, because the Apple targets cannot be compiled on Linux.
 
-`iosX64` tests are compiled but never run: CI and current Macs are Apple Silicon.
+`iosX64` tests run only in the `ios-x64-tests` CI job (Intel runner); Apple Silicon Macs cannot
+run them.
 
 ### Publishing
 

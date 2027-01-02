@@ -28,15 +28,16 @@ user report. Details of the carried items are under **Outstanding after 3.0.0** 
 - [x] Kotlin 2.4.10 → 2.4.21 and Kover 0.9.11 (#102).
 - [x] Kotlin tooling group (#114): not taken. It moves to Kotlin 2.5.0, outside the 2.4.x that
   `SUPPORT.md` supports.
-- [ ] Compose Multiplatform 1.11.1 → 1.13.0 (#86). Check what it requires of `compileSdk` and of the
-  `grant-compose` targets before merging; it can move to a later release on its own.
+- [ ] Compose Multiplatform 1.11.1 → 1.13.0 (#86): deferred. It needs `compileSdk` 37 and Android
+  Gradle Plugin 9.1.0.
 - [ ] Update the GitHub Actions that still target Node.js 20 (updated, not yet seen running).
 
 **2. Failure behaviour (each needs a decision before code)**
 - [x] Error contract: neither `request` nor `requestSuspend` rethrows. Both now report through
   `GrantEventListener.onError` and `onRequestIgnored`; other paths that let an exception escape
   are caught.
-- [ ] `GrantLogger`: decide between an error-level default and a one-time notice.
+- [x] `GrantLogger`: stays off by default. The library promises no logs the app did not ask for;
+  failures are observable through `onError`.
 - [x] `GrantAndServiceChecker`: a service that cannot be read is `Unknown`, not disabled. iOS
   Wi-Fi keeps reporting `ENABLED`.
 
@@ -73,7 +74,9 @@ re-checked against `main` at 3.0.0 on 2026-12-25. Planning notes, not commitment
   `~/.gnupg/public-keys.d/pubring.db.lock` caused exactly that once; the pre-flight should print the real error.
 
 **Dependencies**
-- [ ] Kotlin 2.4.10 → 2.4.21 (#87) and Compose Multiplatform 1.11.1 → 1.12.2 (#86), open since 2026-10-01.
+- [x] Kotlin 2.4.10 → 2.4.21 (#87), in 3.1.0.
+- [ ] Compose Multiplatform 1.11.1 → 1.13.0 (#86): needs `compileSdk` 37 and Android Gradle Plugin
+  9.1.0, so it waits for a release that takes the AGP major upgrade.
 
 **Platform behaviour**
 - [x] Android `openSettings(grant)` still opens the app-details page for every grant. Exact alarms,
@@ -88,19 +91,15 @@ re-checked against `main` at 3.0.0 on 2026-12-25. Planning notes, not commitment
   Allow were observed).
 - [ ] **(owner)** Windows: interactive Settings/privacy-toggle check, a machine with a real camera, packaged vs
   full-trust behaviour of `DeviceAccessInformation`.
-- [ ] Android API 26–32 notification flow: `request(NOTIFICATION)` opens notification settings and then reports
-  `DENIED_ALWAYS`, so a settings-guide dialog may appear on top of that screen. Confirm the UX on a device.
+- [x] Android API 26–32 notification flow: covered by a test at API 32, not observed on a device.
 
 **Test infrastructure**
-- [ ] Three `GrantRequestActivityTest` cases are `@Ignore`d (flaky on an API 34 emulator, also on the
-  pre-change code; root cause unknown). The instrumented suite is not run in CI.
+- [x] The three `@Ignore`d `GrantRequestActivityTest` cases: fixed in 3.1.0.
 - [ ] `iosX64` tests have never executed: add a `macos-15-intel` job before those runners retire in Fall 2027.
 
 **Design decisions to revisit**
-- [ ] iOS `ServiceType.WIFI` reports `ENABLED` because iOS cannot read the radio, and `ServiceStatus.UNKNOWN`
-  counts as not ready. Decide whether `GrantAndServiceChecker` should treat an unreadable service differently.
-- [ ] `GrantLogger` is off by default, so every "log at minimum" in the library is invisible unless the app
-  enables it. Consider an error-level default or a one-time notice.
+- [x] `ServiceStatus.UNKNOWN` is reported as `Unknown` from 3.1.0; iOS Wi-Fi stays `ENABLED`.
+- [x] `GrantLogger` stays off by default (3.1.0 decision).
 - [x] Error contract: addressed for 3.1.0 with `onError` and `onRequestIgnored`.
 
 **Not started, waits for a real consumer or a maintainer decision**: Group UX priming (below), Health

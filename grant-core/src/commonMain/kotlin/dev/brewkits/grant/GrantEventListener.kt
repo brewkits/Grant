@@ -101,7 +101,9 @@ public interface GrantEventListener {
     public fun onSettingsOpened(grant: GrantPermission): Unit = Unit
 
     /**
-     * Called when a flow ends because [GrantManager] threw. The handler does not rethrow:
+     * Called when a flow ends because something in it threw: [GrantManager], or one of your own
+     * callbacks running inside the flow (`onGranted`, `onAllGranted`, `onShowRationale`,
+     * `onShowSettings`). The handler does not rethrow:
      * `requestSuspend` returns the last known status, so this is the only way to tell that
      * status apart from a real answer. A group request reports each grant of the group.
      *

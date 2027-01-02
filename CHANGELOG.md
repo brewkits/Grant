@@ -19,7 +19,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   delivered to that old Activity and never get a result. Each request now starts its own.
 - An exception from `GrantManager` in `GrantHandler.refreshStatus()` or `requestWithCustomUi()`,
   or in `GrantGroupHandler`, no longer escapes the handler's scope. It is logged and passed to
-  `onError`.
+  `onError`. The same catch covers your own callbacks (`onGranted`, `onAllGranted`,
+  `onShowRationale`, `onShowSettings`) on those paths: if one of them throws, the app no longer
+  crashes, so watch `onError`.
 
 ### Changed
 

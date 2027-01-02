@@ -393,8 +393,8 @@ public class GrantHandler(
                 // 2.3.0 no-host safeguard: handleStatus may have parked the flow on a rationale /
                 // settings-guide dialog, to be resumed by the dialog host. If NO host is
                 // collecting [state], nothing can ever resume it and this suspend would hang
-                // FOREVER (real-world case: a headless requestSuspend on a grant whose dialogs
-                // the app never renders — the Lam gallery skeleton-hang, 2026-07-09). Detect
+                // forever (a headless requestSuspend on a grant whose dialogs the app never
+                // renders). Detect
                 // "parked with no host", clear the unrenderable dialog state (mirroring
                 // onDismiss, including the rationale memory — the user never saw a dialog),
                 // and complete with the current status.
@@ -408,9 +408,13 @@ public class GrantHandler(
                 throw e
             } catch (e: Exception) {
                 GrantLogger.e(TAG, "Error during suspending grant request for ${grant.identifier}", e)
-                eventListener?.onError(grant, e)
-                // Resumes the caller with the last known status; see GrantEventListener.onError.
-                clearCallbacks()
+                // finally: a listener that throws must not leave the caller suspended.
+                try {
+                    eventListener?.onError(grant, e)
+                } finally {
+                    // Resumes the caller with the last known status; see onError.
+                    clearCallbacks()
+                }
             } finally {
                 requestMutex.unlock()
             }

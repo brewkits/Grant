@@ -17,8 +17,8 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 /**
- * Regression tests for the 2.3.0 gallery full-access misclassification (found via the Lam
- * gallery P0, 2026-07-09), plus the related STORAGE/isGalleryRead() gap found at the same time.
+ * Regression tests for the 2.3.0 gallery full-access misclassification,
+ * plus the related STORAGE/isGalleryRead() gap found at the same time.
  *
  * On API 34+, `GALLERY.toAndroidGrants()` includes `READ_MEDIA_VISUAL_USER_SELECTED` so the
  * system dialog offers "Select photos" — but full access must be judged on the REQUIRED
