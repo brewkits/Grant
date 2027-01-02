@@ -212,7 +212,8 @@ request. `checkKotlinAbi` runs on macOS, because the Apple targets cannot be com
 Maintainers update `VERSION` in `create-grant-maven-bundle-auto.sh` and the `version` of every
 published module, keep the script's `MODULES` array in step with `settings.gradle.kts`, run the
 script, and upload the bundle to [Maven Central](https://central.sonatype.com/). All modules are
-released with the same version.
+released with the same version. Apps must not mix module versions either: `AppGrant` ordinals are
+inlined at compile time.
 
 ## 📄 License
 

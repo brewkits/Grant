@@ -319,7 +319,7 @@ fun `request with DENIED status should allow retry`()
 
 ## 🚀 Next Steps
 
-### Immediate (This Session)
+### Immediate
 - ✅ iOS test infrastructure complete
 - ✅ Error handling tests complete
 - ✅ All permission types tested
