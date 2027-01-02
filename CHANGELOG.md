@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.1.0] - 2027-01-03
+
+Minor release: request failures and dropped duplicates can be observed, and an Android request
+that could hang is fixed. No public signature changed or was removed. Built with Kotlin 2.4.21.
+
 ### Added
 
 - `GrantEventListener.onError` and `onRequestIgnored` (both default to doing nothing), so a

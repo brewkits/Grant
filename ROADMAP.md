@@ -18,9 +18,9 @@
 
 ## 🛠️ In Progress / Upcoming
 
-### v3.1.0 — proposed plan
+### v3.1.0 — prepared, not yet published
 
-*Draft. A minor release: dependency updates, clearer failure behaviour and closing verification
+*A minor release: dependency updates, clearer failure behaviour and closing verification
 gaps. No issue is open against the library at the time of writing, so nothing here answers a
 user report. Details of the carried items are under **Outstanding after 3.0.0** below.*
 
@@ -30,7 +30,8 @@ user report. Details of the carried items are under **Outstanding after 3.0.0** 
   `SUPPORT.md` supports.
 - [ ] Compose Multiplatform 1.11.1 → 1.13.0 (#86): deferred. It needs `compileSdk` 37 and Android
   Gradle Plugin 9.1.0.
-- [ ] Update the GitHub Actions that still target Node.js 20 (updated, not yet seen running).
+- [x] Update the GitHub Actions that still target Node.js 20. The workflows that only run on `main`,
+  tags or a schedule have not run with the new versions yet.
 
 **2. Failure behaviour (each needs a decision before code)**
 - [x] Error contract: neither `request` nor `requestSuspend` rethrows. Both now report through
@@ -42,13 +43,13 @@ user report. Details of the carried items are under **Outstanding after 3.0.0** 
   Wi-Fi keeps reporting `ENABLED`.
 
 **3. Verification that needs no special hardware or certificate**
-- [ ] XCUITest for iOS Precise-Location-off ⇒ `PARTIAL_GRANTED`.
+- [x] XCUITest for iOS Precise-Location-off ⇒ `PARTIAL_GRANTED` (iOS 18.6 simulator, run by hand,
+  not in CI).
 - [x] Android API 26–32 notification flow: covered by a Robolectric test at API 32. The first request
   opens Settings with no dialog on top. Not observed on a device.
 - [x] The `@Ignore`d `GrantRequestActivityTest` cases: a library bug in how the Activity was launched,
   now fixed. The class passed 39 of 40 runs on an API 34 emulator; the one failure was not explained.
-- [ ] Run `iosX64` tests on a `macos-15-intel` job while those runners exist (job added, not yet
-  seen running).
+- [x] Run `iosX64` tests on a `macos-15-intel` job while those runners exist.
 - [ ] Clear the two open CodeQL alerts (fixed in the tests; they close on the next scan of `main`).
 
 **Release criteria**
@@ -83,7 +84,7 @@ re-checked against `main` at 3.0.0 on 2026-12-25. Planning notes, not commitment
   full-screen intents and notifications have their own screens, and the toggle is not on app details.
 
 **Verification gaps (not observed on a device yet)**
-- [ ] iOS Precise-Location-off ⇒ `PARTIAL_GRANTED` is only unit-tested with given values. Verify with an
+- [x] iOS Precise-Location-off ⇒ `PARTIAL_GRANTED` is only unit-tested with given values. Verify with an
   XCUITest (system permission alerts can be driven automatically), not manual taps.
 - [ ] **(owner)** `grant-tracking` (ATT) status mapping and the foreground-active rule on a real device.
 - [ ] **(owner)** Web: a Compose-for-Web sample clicked through real camera/notification prompts in Chrome and Firefox.
@@ -95,7 +96,7 @@ re-checked against `main` at 3.0.0 on 2026-12-25. Planning notes, not commitment
 
 **Test infrastructure**
 - [x] The three `@Ignore`d `GrantRequestActivityTest` cases: fixed in 3.1.0.
-- [ ] `iosX64` tests have never executed: add a `macos-15-intel` job before those runners retire in Fall 2027.
+- [x] `iosX64` tests run on a `macos-15-intel` job from 3.1.0.
 
 **Design decisions to revisit**
 - [x] `ServiceStatus.UNKNOWN` is reported as `Unknown` from 3.1.0; iOS Wi-Fi stays `ENABLED`.

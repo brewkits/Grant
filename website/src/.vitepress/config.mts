@@ -46,7 +46,7 @@ export default defineConfig({
       { text: 'Permissions', link: '/guide/permissions' },
       { text: 'API (Dokka)', link: '/api/index.html', target: '_self' },
       {
-        text: 'v3.0.2',
+        text: 'v3.1.0',
         items: [
           { text: 'Changelog', link: '/changelog' },
           { text: 'Migration Guide', link: '/guide/MIGRATION_GUIDE' },

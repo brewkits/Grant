@@ -81,7 +81,7 @@ fun ScannerScreen(viewModel: ScannerViewModel) {
 
 ```kotlin [build.gradle.kts]
 commonMain.dependencies {
-    implementation(platform("dev.brewkits:grant-bom:3.0.2"))
+    implementation(platform("dev.brewkits:grant-bom:3.1.0"))
     implementation("dev.brewkits:grant-core")
     implementation("dev.brewkits:grant-compose") // optional
     implementation("dev.brewkits:grant-camera")  // add only what you use
