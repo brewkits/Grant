@@ -6,7 +6,7 @@ Thank you for your interest in contributing to Grant! We welcome contributions f
 
 ### Prerequisites
 
-- **Kotlin**: Version 2.4.10 (pinned in `gradle/libs.versions.toml` — the Gradle wrapper brings its
+- **Kotlin**: Version 2.4.21 (pinned in `gradle/libs.versions.toml` — the Gradle wrapper brings its
   own, you don't need it installed separately)
 - **Android Studio**: Latest stable version (for Android development)
 - **Xcode**: Latest stable version (for iOS development; required for the iOS test targets and
