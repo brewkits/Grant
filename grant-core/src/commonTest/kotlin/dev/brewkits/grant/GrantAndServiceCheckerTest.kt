@@ -182,6 +182,22 @@ class GrantAndServiceCheckerTest {
     }
 
     @Test
+    fun testReadiness_grantedServiceUnknownIsUnknown() = runTest {
+        val checker = createChecker(GrantStatus.GRANTED, ServiceStatus.UNKNOWN)
+
+        assertEquals(LocationReadyStatus.Unknown, checker.checkLocationReady())
+        assertEquals(BluetoothReadyStatus.Unknown, checker.checkBluetoothReady())
+    }
+
+    @Test
+    fun testReadiness_deniedServiceUnknownReportsOnlyTheGrant() = runTest {
+        val checker = createChecker(GrantStatus.DENIED, ServiceStatus.UNKNOWN)
+
+        assertEquals(LocationReadyStatus.GrantDenied(GrantStatus.DENIED), checker.checkLocationReady())
+        assertEquals(BluetoothReadyStatus.GrantDenied(GrantStatus.DENIED), checker.checkBluetoothReady())
+    }
+
+    @Test
     fun testCheckReady_notDeterminedServiceUnknown() = runTest {
         val checker = createChecker(GrantStatus.NOT_DETERMINED, ServiceStatus.UNKNOWN)
 

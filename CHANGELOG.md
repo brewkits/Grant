@@ -8,6 +8,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- `GrantEventListener.onError` and `onRequestIgnored` (both default to doing nothing), so a
+  request that failed or was dropped as a duplicate can be observed.
+
+### Fixed
+
+- An exception from `GrantManager` in `GrantHandler.refreshStatus()` or `requestWithCustomUi()`,
+  or in `GrantGroupHandler`, no longer escapes the handler's scope. It is logged and passed to
+  `onError`.
+
+### Changed
+
+- `GrantAndServiceChecker.checkLocationReady()` and `checkBluetoothReady()` handle
+  `ServiceStatus.UNKNOWN`: they return `Unknown` when the permission is granted and
+  `GrantDenied` when it is not, instead of `ServiceDisabled` or `BothRequired`.
+
 ## [3.0.2] - 2026-12-25
 
 Patch release: an Android 17 location-button warning and platform docs. No public API change.

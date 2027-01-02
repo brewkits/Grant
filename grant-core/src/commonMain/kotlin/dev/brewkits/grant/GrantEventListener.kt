@@ -99,4 +99,26 @@ public interface GrantEventListener {
      * @param grant The permission for which settings were opened.
      */
     public fun onSettingsOpened(grant: GrantPermission): Unit = Unit
+
+    /**
+     * Called when a flow ends because [GrantManager] threw. The handler does not rethrow:
+     * `requestSuspend` returns the last known status, so this is the only way to tell that
+     * status apart from a real answer. A group request reports each grant of the group.
+     *
+     * Since 3.1.0.
+     *
+     * @param grant The permission whose flow failed.
+     * @param error What was thrown.
+     */
+    public fun onError(grant: GrantPermission, error: Throwable): Unit = Unit
+
+    /**
+     * Called when a new request is dropped because one is already running on the same handler.
+     * The dropped call's `onGranted` callback is never invoked.
+     *
+     * Since 3.1.0.
+     *
+     * @param grant The permission whose request was dropped.
+     */
+    public fun onRequestIgnored(grant: GrantPermission): Unit = Unit
 }

@@ -125,8 +125,10 @@ public final class dev/brewkits/grant/GrantAndServiceUiState {
 
 public abstract interface class dev/brewkits/grant/GrantEventListener {
 	public fun onDenied (Ldev/brewkits/grant/GrantPermission;Ldev/brewkits/grant/GrantStatus;)V
+	public fun onError (Ldev/brewkits/grant/GrantPermission;Ljava/lang/Throwable;)V
 	public fun onGranted (Ldev/brewkits/grant/GrantPermission;Ldev/brewkits/grant/GrantStatus;)V
 	public fun onRationaleShown (Ldev/brewkits/grant/GrantPermission;)V
+	public fun onRequestIgnored (Ldev/brewkits/grant/GrantPermission;)V
 	public fun onRequested (Ldev/brewkits/grant/GrantPermission;Ldev/brewkits/grant/GrantStatus;)V
 	public fun onSettingsGuideShown (Ldev/brewkits/grant/GrantPermission;)V
 	public fun onSettingsOpened (Ldev/brewkits/grant/GrantPermission;)V
@@ -134,8 +136,10 @@ public abstract interface class dev/brewkits/grant/GrantEventListener {
 
 public final class dev/brewkits/grant/GrantEventListener$DefaultImpls {
 	public static fun onDenied (Ldev/brewkits/grant/GrantEventListener;Ldev/brewkits/grant/GrantPermission;Ldev/brewkits/grant/GrantStatus;)V
+	public static fun onError (Ldev/brewkits/grant/GrantEventListener;Ldev/brewkits/grant/GrantPermission;Ljava/lang/Throwable;)V
 	public static fun onGranted (Ldev/brewkits/grant/GrantEventListener;Ldev/brewkits/grant/GrantPermission;Ldev/brewkits/grant/GrantStatus;)V
 	public static fun onRationaleShown (Ldev/brewkits/grant/GrantEventListener;Ldev/brewkits/grant/GrantPermission;)V
+	public static fun onRequestIgnored (Ldev/brewkits/grant/GrantEventListener;Ldev/brewkits/grant/GrantPermission;)V
 	public static fun onRequested (Ldev/brewkits/grant/GrantEventListener;Ldev/brewkits/grant/GrantPermission;Ldev/brewkits/grant/GrantStatus;)V
 	public static fun onSettingsGuideShown (Ldev/brewkits/grant/GrantEventListener;Ldev/brewkits/grant/GrantPermission;)V
 	public static fun onSettingsOpened (Ldev/brewkits/grant/GrantEventListener;Ldev/brewkits/grant/GrantPermission;)V

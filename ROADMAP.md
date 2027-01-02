@@ -32,11 +32,12 @@ user report. Details of the carried items are under **Outstanding after 3.0.0** 
 - [ ] Update the GitHub Actions that still target Node.js 20.
 
 **2. Failure behaviour (each needs a decision before code)**
-- [ ] Align the error contract: `GrantHandler.request(onGranted)` swallows exceptions and drops a
-  duplicate call, while `requestSuspend` throws or returns `BUSY`. Prefer an additive change, so
-  that existing callers keep their behaviour.
+- [x] Error contract: neither `request` nor `requestSuspend` rethrows. Both now report through
+  `GrantEventListener.onError` and `onRequestIgnored`; other paths that let an exception escape
+  are caught.
 - [ ] `GrantLogger`: decide between an error-level default and a one-time notice.
-- [ ] `GrantAndServiceChecker`: decide how to treat a service that cannot be read (iOS Wi-Fi).
+- [x] `GrantAndServiceChecker`: a service that cannot be read is `Unknown`, not disabled. iOS
+  Wi-Fi keeps reporting `ENABLED`.
 
 **3. Verification that needs no special hardware or certificate**
 - [ ] XCUITest for iOS Precise-Location-off ⇒ `PARTIAL_GRANTED`.
@@ -96,8 +97,7 @@ re-checked against `main` at 3.0.0 on 2026-12-25. Planning notes, not commitment
   counts as not ready. Decide whether `GrantAndServiceChecker` should treat an unreadable service differently.
 - [ ] `GrantLogger` is off by default, so every "log at minimum" in the library is invisible unless the app
   enables it. Consider an error-level default or a one-time notice.
-- [ ] `GrantHandler.request(onGranted)` silently drops a duplicate call and swallows exceptions, while
-  `requestSuspend` throws. Align the error contract.
+- [x] Error contract: addressed for 3.1.0 with `onError` and `onRequestIgnored`.
 
 **Not started, waits for a real consumer or a maintainer decision**: Group UX priming (below), Health
 Connect/HealthKit (architecture choice, see v2.9.0), `grant-reminders`, Speech Recognition/HomeKit,

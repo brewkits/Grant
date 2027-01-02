@@ -27,6 +27,15 @@ This guide helps you migrate from previous versions of Grant or other permission
 
 ---
 
+## Upgrading from Grant 3.0.x to 3.1.0
+
+No signature changes. One behaviour to check if you handle readiness results:
+`checkLocationReady()` and `checkBluetoothReady()` now return `Unknown`, or `GrantDenied`, when
+the service state is `ServiceStatus.UNKNOWN`. They used to return `ServiceDisabled` or
+`BothRequired`.
+
+---
+
 ## 💥 Upgrading from Grant 2.x to 3.0.0
 
 > 3.0.0 also absorbs the

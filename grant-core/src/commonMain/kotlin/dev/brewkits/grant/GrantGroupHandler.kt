@@ -1,5 +1,7 @@
 package dev.brewkits.grant
 
+import dev.brewkits.grant.utils.GrantLogger
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -136,10 +138,17 @@ public class GrantGroupHandler(
      */
     public fun refreshAllStatuses() {
         scope.launch {
-            val statusMap = coroutineScope {
-                grants.map { grant ->
-                    async { grant to grantManager.checkStatus(grant) }
-                }.awaitAll().toMap()
+            val statusMap = try {
+                coroutineScope {
+                    grants.map { grant ->
+                        async { grant to grantManager.checkStatus(grant) }
+                    }.awaitAll().toMap()
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                reportError(grants, e)
+                return@launch
             }
 
             val grantedSet = statusMap.filter { isFullyGranted(it.key, it.value) }.keys
@@ -147,6 +156,15 @@ public class GrantGroupHandler(
             _statuses.value = statusMap
             _state.update { it.copy(grantedGrants = grantedSet) }
         }
+    }
+
+    private companion object {
+        const val TAG = "GrantGroupHandler"
+    }
+
+    private fun reportError(failed: List<GrantPermission>, error: Exception) {
+        GrantLogger.e(TAG, "Error during group request for ${failed.joinToString { it.identifier }}", error)
+        failed.forEach { eventListener?.onError(it, error) }
     }
 
     /**
@@ -179,7 +197,11 @@ public class GrantGroupHandler(
         onAllGranted: () -> Unit
     ) {
         scope.launch {
-            if (!requestMutex.tryLock()) return@launch
+            if (!requestMutex.tryLock()) {
+                GrantLogger.d(TAG, "A group request is already in progress. Ignoring duplicate call.")
+                grants.forEach { eventListener?.onRequestIgnored(it) }
+                return@launch
+            }
 
             this@GrantGroupHandler.onAllGrantedCallback = onAllGranted
             this@GrantGroupHandler.currentRationaleMessages = rationaleMessages
@@ -232,6 +254,11 @@ public class GrantGroupHandler(
                     val firstDenied = stillDenied.keys.first()
                     handleStatus(firstDenied, stillDenied[firstDenied]!!)
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                onAllGrantedCallback = null
+                reportError(grants, e)
             } finally {
                 requestMutex.unlock()
             }
@@ -245,8 +272,9 @@ public class GrantGroupHandler(
     public fun onRationaleConfirmed() {
         scope.launch {
             if (!requestMutex.tryLock()) return@launch
+            val confirmed = _state.value.currentGrant
             try {
-                val currentPerm = _state.value.currentGrant ?: return@launch
+                val currentPerm = confirmed ?: return@launch
                 val newStatus = grantManager.request(currentPerm)
                 _statuses.update { it + (currentPerm to newStatus) }
 
@@ -279,6 +307,12 @@ public class GrantGroupHandler(
                 } else {
                     handleStatus(currentPerm, newStatus)
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                onAllGrantedCallback = null
+                resetState()
+                reportError(listOfNotNull(confirmed), e)
             } finally {
                 requestMutex.unlock()
             }
