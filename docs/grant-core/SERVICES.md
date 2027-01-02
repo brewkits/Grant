@@ -51,6 +51,9 @@ class LocationViewModel(
 }
 ```
 
+From 3.1.0, if the service state cannot be read (`ServiceStatus.UNKNOWN`), the readiness checks
+return `Unknown` when the permission is granted and `GrantDenied` when it is not.
+
 ### 2. Check if Bluetooth is Ready
 
 ```kotlin

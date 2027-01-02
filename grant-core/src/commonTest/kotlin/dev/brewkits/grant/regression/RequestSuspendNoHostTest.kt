@@ -19,8 +19,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * Regression for the 2.3.0 `requestSuspend` no-host hang (found via the Lam gallery P0,
- * 2026-07-09).
+ * Regression for the 2.3.0 `requestSuspend` no-host hang.
  *
  * Buggy behaviour
  * ---------------
@@ -28,8 +27,7 @@ import kotlin.test.assertTrue
  * [dev.brewkits.grant.UiStrategy.StateBased] rationale / settings-guide branches, which raise
  * dialog state and park the flow until the dialog host resumes it. When the app renders no
  * dialog for that handler (a headless `requestSuspend`, e.g. a background pre-check before a
- * screen loads), nothing could ever resume the flow — the caller suspended FOREVER. In Lam
- * this wedged the gallery's entire first load on a skeleton grid.
+ * screen loads), nothing could ever resume the flow — the caller suspended forever.
  *
  * Fix
  * ---

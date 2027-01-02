@@ -19,7 +19,7 @@ As of 2.6.0, module availability and native permission support are different:
 | `grant-compose`, `grant-core-koin`, optional permission modules | Android/iOS (see the installation guide for iOS architecture exceptions) | No JVM or browser variant. |
 | `grant-desktop` | **Not published to Maven Central; not included in the BOM** | Experimental macOS Apple Silicon camera/microphone bridge in this repository. |
 
-**3.0.0 (in development):** `grant-location`, `grant-gallery` and `grant-camera` are new and,
+**Since 3.0.0:** `grant-location`, `grant-gallery` and `grant-camera` are new and,
 unlike the other optional permission modules, publish **every** target `grant-core` does
 (Android, iOS, JVM, JS, Wasm JS). Their `initialize()` is a no-op outside iOS, so they can go
 in `commonMain` next to `grant-core`. On iOS they are required for Location, Gallery and

@@ -81,6 +81,11 @@ val cameraGrant = GrantHandler(
         override fun onSettingsOpened(grant: GrantPermission) {
             analytics.track("permission_settings_opened", grant.toString())
         }
+
+        // Since 3.1.0. Handlers do not rethrow, so this is where a failure shows up.
+        override fun onError(grant: GrantPermission, error: Throwable) {
+            crashReporter.record(error)
+        }
     },
 )
 ```
@@ -113,6 +118,9 @@ fun startTracking() {
     }
 }
 ```
+
+From 3.1.0, a service whose state cannot be read (`ServiceStatus.UNKNOWN`) gives `Unknown` when the
+permission is granted and `GrantDenied` when it is not.
 
 ## Catch grants changed from Settings (iOS)
 

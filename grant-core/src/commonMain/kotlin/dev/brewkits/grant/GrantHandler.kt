@@ -237,7 +237,15 @@ public class GrantHandler(
      */
     public fun refreshStatus() {
         scope.launch {
-            val newStatus = grantManager.checkStatus(grant)
+            val newStatus = try {
+                grantManager.checkStatus(grant)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                GrantLogger.e(TAG, "Error while refreshing ${grant.identifier}", e)
+                eventListener?.onError(grant, e)
+                return@launch
+            }
             _status.value = newStatus
 
             // Auto-complete flow if status became satisfied while a dialog was showing.
@@ -323,6 +331,7 @@ public class GrantHandler(
         scope.launch {
             if (!requestMutex.tryLock()) {
                 GrantLogger.d(TAG, "Request for ${grant.identifier} is already in progress. Ignoring duplicate call.")
+                eventListener?.onRequestIgnored(grant)
                 return@launch
             }
             try {
@@ -336,6 +345,7 @@ public class GrantHandler(
                 throw e
             } catch (e: Exception) {
                 GrantLogger.e(TAG, "Error during grant request for ${grant.identifier}", e)
+                eventListener?.onError(grant, e)
                 clearCallbacks()
             } finally {
                 requestMutex.unlock()
@@ -346,6 +356,9 @@ public class GrantHandler(
     /**
      * A suspending alternative to [request].
      * Suspends the current coroutine until the grant flow completes (granted, denied, or dismissed).
+     *
+     * An exception from [GrantManager] is not rethrown: the call returns the last known status
+     * and [GrantEventListener.onError] receives the exception.
      *
      * When the flow needs a rationale or settings-guide dialog, it parks until the dialog host
      * resumes it — so a host SHOULD be collecting [state] (e.g. `GrantDialog`) before
@@ -365,6 +378,7 @@ public class GrantHandler(
         val job = scope.launch {
             if (!requestMutex.tryLock()) {
                 GrantLogger.d(TAG, "Suspending request for ${grant.identifier} is already in progress.")
+                eventListener?.onRequestIgnored(grant)
                 if (cont.isActive) cont.resume(GrantStatus.BUSY)
                 return@launch
             }
@@ -379,8 +393,8 @@ public class GrantHandler(
                 // 2.3.0 no-host safeguard: handleStatus may have parked the flow on a rationale /
                 // settings-guide dialog, to be resumed by the dialog host. If NO host is
                 // collecting [state], nothing can ever resume it and this suspend would hang
-                // FOREVER (real-world case: a headless requestSuspend on a grant whose dialogs
-                // the app never renders — the Lam gallery skeleton-hang, 2026-07-09). Detect
+                // forever (a headless requestSuspend on a grant whose dialogs the app never
+                // renders). Detect
                 // "parked with no host", clear the unrenderable dialog state (mirroring
                 // onDismiss, including the rationale memory — the user never saw a dialog),
                 // and complete with the current status.
@@ -394,8 +408,13 @@ public class GrantHandler(
                 throw e
             } catch (e: Exception) {
                 GrantLogger.e(TAG, "Error during suspending grant request for ${grant.identifier}", e)
-                clearCallbacks()
-                if (cont.isActive) cont.resumeWith(Result.failure(e))
+                // finally: a listener that throws must not leave the caller suspended.
+                try {
+                    eventListener?.onError(grant, e)
+                } finally {
+                    // Resumes the caller with the last known status; see onError.
+                    clearCallbacks()
+                }
             } finally {
                 requestMutex.unlock()
             }
@@ -441,6 +460,8 @@ public class GrantHandler(
                 // matching guard already exists on request(); it was missing here.
                 throw e
             } catch (e: Exception) {
+                GrantLogger.e(TAG, "Error after rationale for ${grant.identifier}", e)
+                eventListener?.onError(grant, e)
                 clearCallbacks()
             } finally {
                 requestMutex.unlock()
@@ -564,7 +585,11 @@ public class GrantHandler(
         onGranted: (GrantStatus) -> Unit
     ) {
         scope.launch {
-            if (!requestMutex.tryLock()) return@launch
+            if (!requestMutex.tryLock()) {
+                GrantLogger.d(TAG, "Request for ${grant.identifier} is already in progress. Ignoring duplicate call.")
+                eventListener?.onRequestIgnored(grant)
+                return@launch
+            }
             this@GrantHandler.onGrantedCallback = onGranted
             try {
                 val currentStatus = grantManager.checkStatus(grant)
@@ -574,6 +599,11 @@ public class GrantHandler(
                     status = currentStatus,
                     ui = UiStrategy.CustomUi(rationaleMessage, settingsMessage, onShowRationale, onShowSettings),
                 )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                GrantLogger.e(TAG, "Error during custom-UI grant request for ${grant.identifier}", e)
+                eventListener?.onError(grant, e)
             } finally {
                 clearCallbacks()
                 requestMutex.unlock()

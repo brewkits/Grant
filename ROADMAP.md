@@ -18,6 +18,48 @@
 
 ## 🛠️ In Progress / Upcoming
 
+### v3.1.0 — prepared, not yet published
+
+*A minor release: dependency updates, clearer failure behaviour and closing verification
+gaps. No issue is open against the library at the time of writing, so nothing here answers a
+user report. Details of the carried items are under **Outstanding after 3.0.0** below.*
+
+**1. Toolchain and dependencies (first, so the rest is built on them)**
+- [x] Kotlin 2.4.10 → 2.4.21 and Kover 0.9.11 (#102).
+- [x] Kotlin tooling group (#114): not taken. It moves to Kotlin 2.5.0, outside the 2.4.x that
+  `SUPPORT.md` supports.
+- [ ] Compose Multiplatform 1.11.1 → 1.13.0 (#86): deferred. It needs `compileSdk` 37 and Android
+  Gradle Plugin 9.1.0.
+- [x] Update the GitHub Actions that still target Node.js 20. The workflows that only run on `main`,
+  tags or a schedule have not run with the new versions yet.
+
+**2. Failure behaviour (each needs a decision before code)**
+- [x] Error contract: neither `request` nor `requestSuspend` rethrows. Both now report through
+  `GrantEventListener.onError` and `onRequestIgnored`; other paths that let an exception escape
+  are caught.
+- [x] `GrantLogger`: stays off by default. The library promises no logs the app did not ask for;
+  failures are observable through `onError`.
+- [x] `GrantAndServiceChecker`: a service that cannot be read is `Unknown`, not disabled. iOS
+  Wi-Fi keeps reporting `ENABLED`.
+
+**3. Verification that needs no special hardware or certificate**
+- [x] XCUITest for iOS Precise-Location-off ⇒ `PARTIAL_GRANTED` (iOS 18.6 simulator, run by hand,
+  not in CI).
+- [x] Android API 26–32 notification flow: covered by a Robolectric test at API 32. The first request
+  opens Settings with no dialog on top. Not observed on a device.
+- [x] The `@Ignore`d `GrantRequestActivityTest` cases: a library bug in how the Activity was launched,
+  now fixed. The class passed 39 of 40 runs on an API 34 emulator; the one failure was not explained.
+- [x] Run `iosX64` tests on a `macos-15-intel` job while those runners exist.
+- [ ] Clear the two open CodeQL alerts (fixed in the tests; they close on the next scan of `main`).
+
+**Release criteria**
+- All tests and `checkKotlinAbi` pass; the dumps are committed with any API change.
+- `CHANGELOG.md`, `docs/MIGRATION_GUIDE.md` (if behaviour changes) and the version numbers in the
+  docs are updated.
+
+**Not in 3.1.0**: Group UX priming (waits for a real consumer), new permission modules, Health
+Connect/HealthKit, Linux and further desktop handlers, and the items marked **(owner)**.
+
 ### Outstanding after 3.0.0
 
 *First recorded on 2026-11-08 after the 2.7.0-alpha01 audit (PR #90, closed without merging),
@@ -33,14 +75,16 @@ re-checked against `main` at 3.0.0 on 2026-12-25. Planning notes, not commitment
   `~/.gnupg/public-keys.d/pubring.db.lock` caused exactly that once; the pre-flight should print the real error.
 
 **Dependencies**
-- [ ] Kotlin 2.4.10 → 2.4.21 (#87) and Compose Multiplatform 1.11.1 → 1.12.2 (#86), open since 2026-10-01.
+- [x] Kotlin 2.4.10 → 2.4.21 (#87), in 3.1.0.
+- [ ] Compose Multiplatform 1.11.1 → 1.13.0 (#86): needs `compileSdk` 37 and Android Gradle Plugin
+  9.1.0, so it waits for a release that takes the AGP major upgrade.
 
 **Platform behaviour**
 - [x] Android `openSettings(grant)` still opens the app-details page for every grant. Exact alarms,
   full-screen intents and notifications have their own screens, and the toggle is not on app details.
 
 **Verification gaps (not observed on a device yet)**
-- [ ] iOS Precise-Location-off ⇒ `PARTIAL_GRANTED` is only unit-tested with given values. Verify with an
+- [x] iOS Precise-Location-off ⇒ `PARTIAL_GRANTED` is only unit-tested with given values. Verify with an
   XCUITest (system permission alerts can be driven automatically), not manual taps.
 - [ ] **(owner)** `grant-tracking` (ATT) status mapping and the foreground-active rule on a real device.
 - [ ] **(owner)** Web: a Compose-for-Web sample clicked through real camera/notification prompts in Chrome and Firefox.
@@ -48,21 +92,16 @@ re-checked against `main` at 3.0.0 on 2026-12-25. Planning notes, not commitment
   Allow were observed).
 - [ ] **(owner)** Windows: interactive Settings/privacy-toggle check, a machine with a real camera, packaged vs
   full-trust behaviour of `DeviceAccessInformation`.
-- [ ] Android API 26–32 notification flow: `request(NOTIFICATION)` opens notification settings and then reports
-  `DENIED_ALWAYS`, so a settings-guide dialog may appear on top of that screen. Confirm the UX on a device.
+- [x] Android API 26–32 notification flow: covered by a test at API 32, not observed on a device.
 
 **Test infrastructure**
-- [ ] Three `GrantRequestActivityTest` cases are `@Ignore`d (flaky on an API 34 emulator, also on the
-  pre-change code; root cause unknown). The instrumented suite is not run in CI.
-- [ ] `iosX64` tests have never executed: add a `macos-15-intel` job before those runners retire in Fall 2027.
+- [x] The three `@Ignore`d `GrantRequestActivityTest` cases: fixed in 3.1.0.
+- [x] `iosX64` tests run on a `macos-15-intel` job from 3.1.0.
 
 **Design decisions to revisit**
-- [ ] iOS `ServiceType.WIFI` reports `ENABLED` because iOS cannot read the radio, and `ServiceStatus.UNKNOWN`
-  counts as not ready. Decide whether `GrantAndServiceChecker` should treat an unreadable service differently.
-- [ ] `GrantLogger` is off by default, so every "log at minimum" in the library is invisible unless the app
-  enables it. Consider an error-level default or a one-time notice.
-- [ ] `GrantHandler.request(onGranted)` silently drops a duplicate call and swallows exceptions, while
-  `requestSuspend` throws. Align the error contract.
+- [x] `ServiceStatus.UNKNOWN` is reported as `Unknown` from 3.1.0; iOS Wi-Fi stays `ENABLED`.
+- [x] `GrantLogger` stays off by default (3.1.0 decision).
+- [x] Error contract: addressed for 3.1.0 with `onError` and `onRequestIgnored`.
 
 **Not started, waits for a real consumer or a maintainer decision**: Group UX priming (below), Health
 Connect/HealthKit (architecture choice, see v2.9.0), `grant-reminders`, Speech Recognition/HomeKit,

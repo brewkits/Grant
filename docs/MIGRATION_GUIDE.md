@@ -27,6 +27,21 @@ This guide helps you migrate from previous versions of Grant or other permission
 
 ---
 
+## Upgrading from Grant 3.0.x to 3.1.0
+
+No signature changes. Two behaviours to check.
+
+An exception thrown inside a `GrantGroupHandler` flow or `requestWithCustomUi()`, including one
+from your own `onAllGranted`, `onGranted` or dialog callback, is now caught and passed to
+`GrantEventListener.onError`. It used to reach your coroutine scope.
+
+If you handle readiness results:
+`checkLocationReady()` and `checkBluetoothReady()` now return `Unknown`, or `GrantDenied`, when
+the service state is `ServiceStatus.UNKNOWN`. They used to return `ServiceDisabled` or
+`BothRequired`.
+
+---
+
 ## 💥 Upgrading from Grant 2.x to 3.0.0
 
 > 3.0.0 also absorbs the

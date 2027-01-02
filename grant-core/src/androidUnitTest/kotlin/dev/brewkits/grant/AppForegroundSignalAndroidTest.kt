@@ -1,5 +1,6 @@
 package dev.brewkits.grant
 
+import kotlin.test.assertEquals
 import kotlin.test.Test
 import kotlin.test.assertFalse
 
@@ -24,6 +25,6 @@ class AppForegroundSignalAndroidTest {
         AppForegroundSignal.removeListener(token)
         AppForegroundSignal.removeListener(token) // must not throw
 
-        assertFalse(callCount > 0, "the no-op signal must never invoke its listener")
+        assertEquals(0, callCount, "the no-op signal must never invoke its listener")
     }
 }

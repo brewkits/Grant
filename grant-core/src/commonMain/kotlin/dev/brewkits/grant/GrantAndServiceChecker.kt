@@ -49,6 +49,10 @@ public class GrantAndServiceChecker(
             grantStatus == GrantStatus.GRANTED && serviceStatus == ServiceStatus.ENABLED ->
                 LocationReadyStatus.Ready
 
+            serviceStatus == ServiceStatus.UNKNOWN ->
+                if (grantStatus == GrantStatus.GRANTED) LocationReadyStatus.Unknown
+                else LocationReadyStatus.GrantDenied(grantStatus)
+
             grantStatus != GrantStatus.GRANTED && serviceStatus != ServiceStatus.ENABLED ->
                 LocationReadyStatus.BothRequired(grantStatus)
 
@@ -75,6 +79,10 @@ public class GrantAndServiceChecker(
         return@coroutineScope when {
             grantStatus == GrantStatus.GRANTED && serviceStatus == ServiceStatus.ENABLED ->
                 BluetoothReadyStatus.Ready
+
+            serviceStatus == ServiceStatus.UNKNOWN ->
+                if (grantStatus == GrantStatus.GRANTED) BluetoothReadyStatus.Unknown
+                else BluetoothReadyStatus.GrantDenied(grantStatus)
 
             grantStatus != GrantStatus.GRANTED && serviceStatus != ServiceStatus.ENABLED ->
                 BluetoothReadyStatus.BothRequired(grantStatus)

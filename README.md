@@ -68,7 +68,7 @@ fun ScannerScreen(viewModel: ScannerViewModel) {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation(platform("dev.brewkits:grant-bom:3.0.2")) // one version for all modules
+            implementation(platform("dev.brewkits:grant-bom:3.1.0")) // one version for all modules
             implementation("dev.brewkits:grant-core")
             implementation("dev.brewkits:grant-compose")  // optional: Compose dialogs
             implementation("dev.brewkits:grant-camera")   // add only what you use

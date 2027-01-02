@@ -262,6 +262,9 @@ public class GrantRequestActivity : ComponentActivity() {
                 putExtra(EXTRA_GRANTS, androidGrants.toTypedArray())
                 putExtra(EXTRA_REQUEST_ID, requestId)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                // Without this, Android hands the Intent to a GrantRequestActivity that is still
+                // alive (filterEquals ignores extras) and this request never gets an Activity.
+                addFlags(Intent.FLAG_ACTIVITY_MULTIPLE_TASK)
                 addFlags(Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
                 addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION)
             }

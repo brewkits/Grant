@@ -87,8 +87,10 @@ open enum class dev.brewkits.grant/AppGrant : dev.brewkits.grant/GrantPermission
 
 abstract interface dev.brewkits.grant/GrantEventListener { // dev.brewkits.grant/GrantEventListener|null[0]
     open fun onDenied(dev.brewkits.grant/GrantPermission, dev.brewkits.grant/GrantStatus) // dev.brewkits.grant/GrantEventListener.onDenied|onDenied(dev.brewkits.grant.GrantPermission;dev.brewkits.grant.GrantStatus){}[0]
+    open fun onError(dev.brewkits.grant/GrantPermission, kotlin/Throwable) // dev.brewkits.grant/GrantEventListener.onError|onError(dev.brewkits.grant.GrantPermission;kotlin.Throwable){}[0]
     open fun onGranted(dev.brewkits.grant/GrantPermission, dev.brewkits.grant/GrantStatus) // dev.brewkits.grant/GrantEventListener.onGranted|onGranted(dev.brewkits.grant.GrantPermission;dev.brewkits.grant.GrantStatus){}[0]
     open fun onRationaleShown(dev.brewkits.grant/GrantPermission) // dev.brewkits.grant/GrantEventListener.onRationaleShown|onRationaleShown(dev.brewkits.grant.GrantPermission){}[0]
+    open fun onRequestIgnored(dev.brewkits.grant/GrantPermission) // dev.brewkits.grant/GrantEventListener.onRequestIgnored|onRequestIgnored(dev.brewkits.grant.GrantPermission){}[0]
     open fun onRequested(dev.brewkits.grant/GrantPermission, dev.brewkits.grant/GrantStatus) // dev.brewkits.grant/GrantEventListener.onRequested|onRequested(dev.brewkits.grant.GrantPermission;dev.brewkits.grant.GrantStatus){}[0]
     open fun onSettingsGuideShown(dev.brewkits.grant/GrantPermission) // dev.brewkits.grant/GrantEventListener.onSettingsGuideShown|onSettingsGuideShown(dev.brewkits.grant.GrantPermission){}[0]
     open fun onSettingsOpened(dev.brewkits.grant/GrantPermission) // dev.brewkits.grant/GrantEventListener.onSettingsOpened|onSettingsOpened(dev.brewkits.grant.GrantPermission){}[0]

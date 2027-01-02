@@ -10,7 +10,6 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Before
-import org.junit.Ignore
 import org.junit.Test
 import org.junit.runner.RunWith
 import kotlin.test.assertEquals
@@ -46,7 +45,6 @@ class GrantRequestActivityTest {
     fun releaseSharedState() = GrantRequestActivity.forceReleaseGuardForTest()
 
     @Test
-    @Ignore("Still flaky after the 100-Activity-launch fix in testGenerateUniqueRequestIds (3 runs on an API 34 emulator: 1 all-green, 2 with one of these two failing, each waiting on a real Activity's result; each passes alone). Residual root cause not found. Not caused by the R3/R7/ManifestValidator changes.")
     fun testA_RequestSinglePermission_alreadyGranted() = runBlocking {
         // Use a standard install-time permission
         val permission = Manifest.permission.VIBRATE
@@ -71,7 +69,6 @@ class GrantRequestActivityTest {
     }
 
     @Test
-    @Ignore("Still flaky after the 100-Activity-launch fix in testGenerateUniqueRequestIds (3 runs on an API 34 emulator: 1 all-green, 2 with one of these two failing, each waiting on a real Activity's result; each passes alone). Residual root cause not found. Not caused by the R3/R7/ManifestValidator changes.")
     fun testRequestMultiplePermissions() = runBlocking {
         // Test with multiple install-time permissions
         val permissions = listOf(
@@ -191,7 +188,6 @@ class GrantRequestActivityTest {
      * Should handle gracefully without crashing.
      */
     @Test
-    @Ignore("Flaky on an API 34 emulator: passed 3 runs, then timed out (10 s) waiting for a real Activity's result on a later one. Same symptom as the other ignored tests here; they all wait on a real GrantRequestActivity. Root cause not found. Unrelated to the audit fixes.")
     fun testEmptyPermissionList() = runBlocking {
         val requestId = GrantRequestActivity.requestGrants(context, emptyList())
 
@@ -206,5 +202,21 @@ class GrantRequestActivityTest {
         assertNotNull(result, "Should return result for empty list")
 
         GrantRequestActivity.cleanup(requestId)
+    }
+
+    /** A second request right behind a cleaned-up one must get its own Activity and a result. */
+    @Test
+    fun testBackToBackRequestsBothComplete() = runBlocking {
+        val permissions = listOf(Manifest.permission.VIBRATE)
+        repeat(10) {
+            val abandoned = GrantRequestActivity.requestGrants(context, permissions)
+            GrantRequestActivity.cleanup(abandoned)
+            val requestId = GrantRequestActivity.requestGrants(context, permissions)
+
+            val result = withTimeout(60000) { GrantRequestActivity.getResultDeferred(requestId)!!.await() }
+
+            assertEquals(GrantRequestActivity.GrantResult.GRANTED, result)
+            GrantRequestActivity.cleanup(requestId)
+        }
     }
 }

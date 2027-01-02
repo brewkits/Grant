@@ -8,6 +8,32 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [3.1.0] - 2027-01-03
+
+Minor release: request failures and dropped duplicates can be observed, and an Android request
+that could hang is fixed. No public signature changed or was removed. Built with Kotlin 2.4.21.
+
+### Added
+
+- `GrantEventListener.onError` and `onRequestIgnored` (both default to doing nothing), so a
+  request that failed or was dropped as a duplicate can be observed.
+
+### Fixed
+
+- Android: a request made while an earlier `GrantRequestActivity` was still alive could be
+  delivered to that old Activity and never get a result. Each request now starts its own.
+- An exception from `GrantManager` in `GrantHandler.refreshStatus()` or `requestWithCustomUi()`,
+  or in `GrantGroupHandler`, no longer escapes the handler's scope. It is logged and passed to
+  `onError`. The same catch covers your own callbacks (`onGranted`, `onAllGranted`,
+  `onShowRationale`, `onShowSettings`) on those paths: if one of them throws, the app no longer
+  crashes, so watch `onError`.
+
+### Changed
+
+- `GrantAndServiceChecker.checkLocationReady()` and `checkBluetoothReady()` handle
+  `ServiceStatus.UNKNOWN`: they return `Unknown` when the permission is granted and
+  `GrantDenied` when it is not, instead of `ServiceDisabled` or `BothRequired`.
+
 ## [3.0.2] - 2026-12-25
 
 Patch release: an Android 17 location-button warning and platform docs. No public API change.

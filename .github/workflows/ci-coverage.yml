@@ -14,16 +14,16 @@ jobs:
   coverage:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           java-version: '17'
           distribution: 'temurin'
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v3
+        uses: gradle/actions/setup-gradle@v5
 
       # Every module with the Kover plugin applied. grant-core-koin joined this list in #80 —
       # its content (GrantModule.kt commonMain + GrantPlatformModule.android.kt) compiles to
@@ -53,7 +53,7 @@ jobs:
           :grant-testing:koverHtmlReport :grant-testing:koverVerify
 
       - name: Upload KMP Coverage Report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: kmp-coverage-report
           path: |
