@@ -7,28 +7,25 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		EBEEBA2E2F1F9C18001D4E4B /* GrantDemoShared.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = EBEEBA2D2F1F9C18001D4E4B /* GrantDemoShared.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		EBEEBA472F207472001D4E4B /* GrantDemoShared.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EBEEBA2D2F1F9C18001D4E4B /* GrantDemoShared.framework */; };
+		11D9CB0E0E00139F4EF9B369 /* GrantDemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F8733234793ADD6C364BE41 /* GrantDemoUITests.swift */; };
+		DE84F0C6B07A53687F1A8D42 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7694B5B3DB4FB6EE3084553E /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXCopyFilesBuildPhase section */
-		EB58D1B32F1F93A10008A5EF /* Embed Frameworks */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-				EBEEBA2E2F1F9C18001D4E4B /* GrantDemoShared.framework in Embed Frameworks */,
-			);
-			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
+/* Begin PBXContainerItemProxy section */
+		5C09701598ED7AAF048D2780 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = EB58D1432F1A30A10008A5EF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EB58D14A2F1A30A10008A5EF;
+			remoteInfo = GrantDemo;
 		};
-/* End PBXCopyFilesBuildPhase section */
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1F8733234793ADD6C364BE41 /* GrantDemoUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = GrantDemoUITests.swift; sourceTree = "<group>"; };
+		7694B5B3DB4FB6EE3084553E /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		D8E680F82D0F913AF2D2A094 /* GrantDemoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GrantDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		EB58D14B2F1A30A10008A5EF /* GrantDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GrantDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		EB58D15A2F1A31350008A5EF /* GrantDemo.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GrantDemo.framework; path = ../../build/bin/iosSimulatorArm64/debugFramework/GrantDemo.framework; sourceTree = "<group>"; };
-		EBEEBA2D2F1F9C18001D4E4B /* GrantDemoShared.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = GrantDemoShared.framework; path = ../../build/bin/iosArm64/debugFramework/GrantDemoShared.framework; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -53,24 +50,48 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		011C35AB9559F8F4547F8728 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE84F0C6B07A53687F1A8D42 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EB58D1482F1A30A10008A5EF /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				EBEEBA472F207472001D4E4B /* GrantDemoShared.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		22B069599AB15DB3507375B3 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				7694B5B3DB4FB6EE3084553E /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		D80DC9A6BC69A6EDF9C3FFB5 /* GrantDemoUITests */ = {
+			isa = PBXGroup;
+			children = (
+				1F8733234793ADD6C364BE41 /* GrantDemoUITests.swift */,
+			);
+			name = GrantDemoUITests;
+			path = GrantDemoUITests;
+			sourceTree = "<group>";
+		};
 		EB58D1422F1A30A10008A5EF = {
 			isa = PBXGroup;
 			children = (
-				EBEEBA2D2F1F9C18001D4E4B /* GrantDemoShared.framework */,
 				EB58D14D2F1A30A10008A5EF /* GrantDemo */,
 				EB58D1592F1A31340008A5EF /* Frameworks */,
 				EB58D14C2F1A30A10008A5EF /* Products */,
+				D80DC9A6BC69A6EDF9C3FFB5 /* GrantDemoUITests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -78,6 +99,7 @@
 			isa = PBXGroup;
 			children = (
 				EB58D14B2F1A30A10008A5EF /* GrantDemo.app */,
+				D8E680F82D0F913AF2D2A094 /* GrantDemoUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -85,7 +107,7 @@
 		EB58D1592F1A31340008A5EF /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				EB58D15A2F1A31350008A5EF /* GrantDemo.framework */,
+				22B069599AB15DB3507375B3 /* iOS */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -93,15 +115,32 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		99484C4036D9C342BE307B45 /* GrantDemoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 592EF2E13C24F20B18AF25CA /* Build configuration list for PBXNativeTarget "GrantDemoUITests" */;
+			buildPhases = (
+				32918AB6395E4DEBAB2E350B /* Sources */,
+				011C35AB9559F8F4547F8728 /* Frameworks */,
+				139A8DB7DC34F9DDDC1EB069 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				35D4BFD7147CCB67E124BD60 /* PBXTargetDependency */,
+			);
+			name = GrantDemoUITests;
+			productName = GrantDemoUITests;
+			productReference = D8E680F82D0F913AF2D2A094 /* GrantDemoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		EB58D14A2F1A30A10008A5EF /* GrantDemo */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = EB58D1562F1A30A30008A5EF /* Build configuration list for PBXNativeTarget "GrantDemo" */;
 			buildPhases = (
+				EB58D1B42F1F96AF0008A5EF /* Build Kotlin framework */,
 				EB58D1472F1A30A10008A5EF /* Sources */,
 				EB58D1482F1A30A10008A5EF /* Frameworks */,
 				EB58D1492F1A30A10008A5EF /* Resources */,
-				EB58D1B32F1F93A10008A5EF /* Embed Frameworks */,
-				EB58D1B42F1F96AF0008A5EF /* ShellScript */,
 			);
 			buildRules = (
 			);
@@ -111,8 +150,6 @@
 				EB58D14D2F1A30A10008A5EF /* GrantDemo */,
 			);
 			name = GrantDemo;
-			packageProductDependencies = (
-			);
 			productName = GrantDemo;
 			productReference = EB58D14B2F1A30A10008A5EF /* GrantDemo.app */;
 			productType = "com.apple.product-type.application";
@@ -147,11 +184,19 @@
 			projectRoot = "";
 			targets = (
 				EB58D14A2F1A30A10008A5EF /* GrantDemo */,
+				99484C4036D9C342BE307B45 /* GrantDemoUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		139A8DB7DC34F9DDDC1EB069 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EB58D1492F1A30A10008A5EF /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -162,7 +207,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		EB58D1B42F1F96AF0008A5EF /* ShellScript */ = {
+		EB58D1B42F1F96AF0008A5EF /* Build Kotlin framework */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -171,6 +216,7 @@
 			);
 			inputPaths = (
 			);
+			name = "Build Kotlin framework";
 			outputFileListPaths = (
 			);
 			outputPaths = (
@@ -182,6 +228,14 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		32918AB6395E4DEBAB2E350B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				11D9CB0E0E00139F4EF9B369 /* GrantDemoUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		EB58D1472F1A30A10008A5EF /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -191,7 +245,47 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		35D4BFD7147CCB67E124BD60 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = GrantDemo;
+			target = EB58D14A2F1A30A10008A5EF /* GrantDemo */;
+			targetProxy = 5C09701598ED7AAF048D2780 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		776E8E17E6AD1E6F8D03440C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.brewkits.GrantDemoUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = GrantDemo;
+			};
+			name = Debug;
+		};
+		83FC4AAFA9F9FEADFBCCF4F1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.brewkits.GrantDemoUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = GrantDemo;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 		EB58D1542F1A30A30008A5EF /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -334,8 +428,8 @@
 				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = (
-					"$(PROJECT_DIR)/../../build/bin/iosSimulatorArm64/debugFramework",
-					"$(PROJECT_DIR)/../../build/bin/iosArm64/debugFramework",
+					"$(inherited)",
+					"$(SRCROOT)/../../build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GrantDemo/Info.plist;
@@ -356,6 +450,11 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					GrantDemoShared,
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.brewkits.GrantDemo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -396,9 +495,8 @@
 				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				FRAMEWORK_SEARCH_PATHS = (
-					"$(PROJECT_DIR)/../../build/bin/iosSimulatorArm64/releaseFramework",
-					"$(PROJECT_DIR)/../../build/bin/iosX64/releaseFramework",
-					"$(PROJECT_DIR)/../../build/bin/iosArm64/releaseFramework",
+					"$(inherited)",
+					"$(SRCROOT)/../../build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = GrantDemo/Info.plist;
@@ -419,6 +517,11 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					GrantDemoShared,
+				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.brewkits.GrantDemo;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -439,6 +542,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		592EF2E13C24F20B18AF25CA /* Build configuration list for PBXNativeTarget "GrantDemoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				83FC4AAFA9F9FEADFBCCF4F1 /* Release */,
+				776E8E17E6AD1E6F8D03440C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		EB58D1462F1A30A10008A5EF /* Build configuration list for PBXProject "GrantDemo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
