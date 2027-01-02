@@ -25,11 +25,12 @@ gaps. No issue is open against the library at the time of writing, so nothing he
 user report. Details of the carried items are under **Outstanding after 3.0.0** below.*
 
 **1. Toolchain and dependencies (first, so the rest is built on them)**
-- [ ] Kotlin 2.4.10 → 2.4.21 and Kover 0.9.11 (#102).
-- [ ] Review the Kotlin tooling group update (#114).
+- [x] Kotlin 2.4.10 → 2.4.21 and Kover 0.9.11 (#102).
+- [x] Kotlin tooling group (#114): not taken. It moves to Kotlin 2.5.0, outside the 2.4.x that
+  `SUPPORT.md` supports.
 - [ ] Compose Multiplatform 1.11.1 → 1.13.0 (#86). Check what it requires of `compileSdk` and of the
   `grant-compose` targets before merging; it can move to a later release on its own.
-- [ ] Update the GitHub Actions that still target Node.js 20.
+- [ ] Update the GitHub Actions that still target Node.js 20 (updated, not yet seen running).
 
 **2. Failure behaviour (each needs a decision before code)**
 - [x] Error contract: neither `request` nor `requestSuspend` rethrows. Both now report through
@@ -41,10 +42,13 @@ user report. Details of the carried items are under **Outstanding after 3.0.0** 
 
 **3. Verification that needs no special hardware or certificate**
 - [ ] XCUITest for iOS Precise-Location-off ⇒ `PARTIAL_GRANTED`.
-- [ ] Android API 26–32 notification flow, on an emulator.
-- [ ] Find the cause of the three `@Ignore`d `GrantRequestActivityTest` cases.
-- [ ] Run `iosX64` tests on a `macos-15-intel` job while those runners exist.
-- [ ] Clear the two open CodeQL alerts (`java/constant-comparison` in the foreground signal tests).
+- [x] Android API 26–32 notification flow: covered by a Robolectric test at API 32. The first request
+  opens Settings with no dialog on top. Not observed on a device.
+- [x] The `@Ignore`d `GrantRequestActivityTest` cases: a library bug in how the Activity was launched,
+  now fixed. The class passed 39 of 40 runs on an API 34 emulator; the one failure was not explained.
+- [ ] Run `iosX64` tests on a `macos-15-intel` job while those runners exist (job added, not yet
+  seen running).
+- [ ] Clear the two open CodeQL alerts (fixed in the tests; they close on the next scan of `main`).
 
 **Release criteria**
 - All tests and `checkKotlinAbi` pass; the dumps are committed with any API change.
