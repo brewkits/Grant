@@ -5,6 +5,16 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineExceptionHandler
+import kotlinx.coroutines.CancellationException
+import kotlin.test.assertNull
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+import dev.brewkits.grant.utils.GrantLogger
 import kotlin.test.assertEquals
 
 /**
@@ -92,5 +102,122 @@ class GrantHandlerErrorContractTest {
         runCurrent()
 
         assertEquals(grants + grants, recorder.errors)
+    }
+
+    @Test
+    fun `a failure while confirming a rationale is reported by both handlers`() = runTest {
+        val handler = handler()
+        manager.configure(AppGrant.MICROPHONE, status = GrantStatus.DENIED)
+        val group = GrantGroupHandler(manager, listOf(AppGrant.MICROPHONE), backgroundScope, recorder)
+        runCurrent()
+        group.request { }
+        runCurrent()
+        manager.shouldThrow = boom
+
+        handler.onRationaleConfirmed()
+        group.onRationaleConfirmed()
+        runCurrent()
+
+        assertEquals(listOf<GrantPermission>(AppGrant.CAMERA, AppGrant.MICROPHONE), recorder.errors)
+    }
+
+    @Test
+    fun `duplicates are reported for requestSuspend custom UI and a group`() = runTest {
+        val handler = handler()
+        val group = GrantGroupHandler(manager, listOf(AppGrant.MICROPHONE), backgroundScope, recorder)
+        runCurrent()
+        manager.simulatedDelayMs = 1_000
+        handler.request {}
+        group.request {}
+        runCurrent()
+
+        assertEquals(GrantStatus.BUSY, handler.requestSuspend())
+        handler.requestWithCustomUi(
+            onShowRationale = { _, _, _ -> },
+            onShowSettings = { _, _, _ -> },
+            onGranted = {},
+        )
+        group.request {}
+        runCurrent()
+
+        assertEquals(
+            listOf<GrantPermission>(AppGrant.CAMERA, AppGrant.CAMERA, AppGrant.MICROPHONE),
+            recorder.ignored,
+        )
+    }
+
+    @Test
+    fun `cancellation is not reported as an error`() = runTest {
+        val handler = handler()
+        manager.shouldThrow = CancellationException("stop")
+
+        handler.request {}
+        handler.refreshStatus()
+        runCurrent()
+
+        assertTrue(recorder.errors.isEmpty())
+    }
+
+    @Test
+    fun `the next request succeeds after a failed one`() = runTest {
+        val handler = handler()
+        manager.shouldThrow = boom
+        handler.requestSuspend()
+        manager.shouldThrow = null
+
+        assertEquals(GrantStatus.GRANTED, handler.requestSuspend())
+    }
+
+    @Test
+    fun `a burst of requests runs one flow and reports the rest as ignored`() = runTest {
+        val handler = handler()
+        manager.simulatedDelayMs = 1_000
+        var granted = 0
+
+        repeat(500) { handler.request { granted++ } }
+        advanceTimeBy(5_000)
+        runCurrent()
+
+        assertEquals(1, granted)
+        assertEquals(499, recorder.ignored.size)
+    }
+
+    @Test
+    fun `a listener that throws does not leave requestSuspend suspended`() = runTest {
+        val failing = object : GrantEventListener {
+            override fun onError(grant: GrantPermission, error: Throwable): Unit = error("listener")
+        }
+        val escaped = mutableListOf<Throwable>()
+        val scope = CoroutineScope(
+            coroutineContext + SupervisorJob() + CoroutineExceptionHandler { _, e -> escaped += e },
+        )
+        val handler = GrantHandler(manager, AppGrant.CAMERA, scope, eventListener = failing)
+        runCurrent()
+        manager.shouldThrow = boom
+
+        assertEquals(GrantStatus.NOT_DETERMINED, handler.requestSuspend())
+        runCurrent()
+        assertEquals(1, escaped.size)
+        scope.cancel()
+    }
+
+    @Test
+    fun `failure logs stay silent unless the app opts in`() = runTest {
+        val enabled = GrantLogger.isEnabled
+        val sink = GrantLogger.logHandler
+        try {
+            GrantLogger.isEnabled = false
+            GrantLogger.logHandler = null
+            val handler = handler()
+            manager.shouldThrow = boom
+
+            handler.requestSuspend()
+
+            assertFalse(GrantLogger.isEnabled)
+            assertNull(GrantLogger.logHandler)
+        } finally {
+            GrantLogger.isEnabled = enabled
+            GrantLogger.logHandler = sink
+        }
     }
 }

@@ -203,4 +203,20 @@ class GrantRequestActivityTest {
 
         GrantRequestActivity.cleanup(requestId)
     }
+
+    /** A second request right behind a cleaned-up one must get its own Activity and a result. */
+    @Test
+    fun testBackToBackRequestsBothComplete() = runBlocking {
+        val permissions = listOf(Manifest.permission.VIBRATE)
+        repeat(10) {
+            val abandoned = GrantRequestActivity.requestGrants(context, permissions)
+            GrantRequestActivity.cleanup(abandoned)
+            val requestId = GrantRequestActivity.requestGrants(context, permissions)
+
+            val result = withTimeout(60000) { GrantRequestActivity.getResultDeferred(requestId)!!.await() }
+
+            assertEquals(GrantRequestActivity.GrantResult.GRANTED, result)
+            GrantRequestActivity.cleanup(requestId)
+        }
+    }
 }
